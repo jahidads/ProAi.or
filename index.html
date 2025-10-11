@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark"> <!-- ডিফল্ট হিসেবে ডার্ক মোড সেট করা হলো -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools Directory 2025</title>
+    <meta name="description" content="Discover the future of technology with the most comprehensive directory of AI tools for 2025. Curated for professionals, creators, and enthusiasts.">
+    <meta name="keywords" content="AI tools, artificial intelligence, machine learning, AI directory, tech tools 2025, AI software, productivity tools, AI applications, best AI tools, AI resources">
+    <meta name="author" content="Jahid Hasan">
+    <link rel="icon" href="https://img.icons8.com/?size=80&id=lGLYb0uDZkD4&format=png" type="image/x-icon">
+    <meta name="theme-color" content="#7C4DFF">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Tools Directory 2025">
+    <meta name="twitter:description" content="Discover the future of technology with the most comprehensive directory of AI tools for 2025. Curated for professionals, creators, and enthusiasts.">
+    <meta name="twitter:image" content="https://img.icons8.com/?size=80&id=lGLYb0uDZkD4&format=png">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lenis Smooth Scroll CDN -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --card-border: #e5e7eb;
+            --header-gradient-from: #6366f1;
+            --header-gradient-to: #a855f7;
+            --input-bg: #f3f4f6;
+            --skeleton-bg: #e5e7eb;
+            --glow-color: rgba(124, 58, 237, 0.5);
+            --modal-bg: rgba(255, 255, 255, 0.7);
+        }
+
+        html.dark {
+            --bg-color: #0c0c14;
+            --text-primary: #f0f0f0;
+            --text-secondary: #a0a0b0;
+            --card-bg: rgba(22, 22, 34, 0.8);
+            --card-border: #2a2a41;
+            --header-gradient-from: #a78bfa;
+            --header-gradient-to: #f472b6;
+            --input-bg: #1f1f2f;
+            --skeleton-bg: #374151;
+            --glow-color: rgba(167, 139, 250, 0.4);
+            --modal-bg: rgba(22, 22, 34, 0.7);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(167, 139, 250, 0.15), transparent 35%),
+                radial-gradient(circle at 85% 30%, rgba(244, 114, 182, 0.15), transparent 40%),
+                radial-gradient(circle at 50% 90%, rgba(59, 130, 246, 0.1), transparent 40%);
+            z-index: -1;
+            animation: aurora 25s infinite alternate linear;
+            pointer-events: none;
+        }
+
+        @keyframes aurora {
+            0% { transform: rotate(0deg) scale(1.2); }
+            50% { transform: rotate(180deg) scale(1.5); }
+            100% { transform: rotate(360deg) scale(1.2); }
+        }
+        
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.4); } 100% { transform: scale(1); } }
+        
+        .tool-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+            opacity: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .tool-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 1rem;
+            border: 2px solid transparent;
+            background: conic-gradient(from var(--angle), var(--header-gradient-from), var(--header-gradient-to), var(--header-gradient-from)) border-box;
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            mask:
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: xor;
+            opacity: 0;
+            transition: opacity 0.3s;
+            animation: rotate 5s linear infinite;
+            z-index: -1;
+        }
+        .tool-card:hover::before {
+            opacity: 1;
+        }
+        @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+        @keyframes rotate { to { --angle: 360deg; } }
+
+
+        .tool-card.visible {
+            opacity: 1;
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        .tool-card:hover { 
+            transform: translateY(-5px); 
+        }
+
+        #filter-container, .modal-content {
+            background-color: var(--modal-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* ক্যাটাগরি ট্যাগ */
+        .tag-3d { background-color: #66BB6A; color: white; }
+        .tag-ai-agent { background-color: #FFEB3B; color: #1A1A2E; }
+        .tag-ai-detector { background-color: #EF5350; color: white; }
+        .tag-ai-model { background-color: #7C4DFF; color: white; }
+        .tag-audio { background-color: #FF5722; color: white; }
+        .tag-avatar-generation { background-color: #AB47BC; color: white; }
+        .tag-business { background-color: #5C6BC0; color: white; }
+        .tag-chatbot { background-color: #00BCD4; color: white; }
+        .tag-code-assistant { background-color: #90A4AE; color: white; }
+        .tag-design { background-color: #FF7043; color: white; }
+        .tag-e-commerce { background-color: #FFA726; color: #1A1A2E; }
+        .tag-education { background-color: #29B6F6; color: white; }
+        .tag-finance { background-color: #7E57C2; color: white; }
+        .tag-hr { background-color: #F06292; color: white; }
+        .tag-image { background-color: #03A9F4; color: white; }
+        .tag-legal { background-color: #78909C; color: white; }
+        .tag-logo { background-color: #F44336; color: white; }
+        .tag-marketing { background-color: #42A5F5; color: white; }
+        .tag-meeting { background-color: #3F51B5; color: white; }
+        .tag-music { background-color: #E91E63; color: white; }
+        .tag-productivity { background-color: #26C6DA; color: white; }
+        .tag-research { background-color: #4CAF50; color: white; }
+        .tag-sales { background-color: #9575CD; color: white; }
+        .tag-seo { background-color: #4DD0E1; color: white; }
+        .tag-slides { background-color: #E040FB; color: #1A1A2E; }
+        .tag-ui-ux { background-color: #FFC107; color: #1A1A2E; }
+        .tag-ui-ux-design { background-color: #2196F3; color: white; }
+        .tag-video { background-color: #FF9800; color: #1A1A2E; }
+        .tag-video-editing { background-color: #EC407A; color: white; }
+        .tag-websites { background-color: #8BC34A; color: white; }
+        .tag-writing { background-color: #673AB7; color: white; }
+        .tag-x { background-color: #607D8B; color: white; }
+
+        .filter-btn { 
+            transition: all 0.2s ease-in-out; 
+            background-color: var(--input-bg); 
+            border: 1px solid var(--card-border); 
+            color: var(--text-secondary);
+        }
+        .filter-btn:hover { 
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+            box-shadow: 0 0 10px var(--glow-color);
+        }
+        .filter-btn.active { background-color: #7C4DFF; color: white; border-color: #7C4DFF; }
+        
+        .tag-filter-btn { transition: all 0.2s ease-in-out; background-color: var(--input-bg); border: 1px solid transparent; }
+        .tag-filter-btn:hover { border-color: #7C4DFF; }
+        .tag-filter-btn.active { background-color: #a78bfa; color: #1A1A2E; border-color: #a78bfa; }
+
+        #backToTopBtn { display: none; position: fixed; bottom: 20px; right: 20px; z-index: 100; background-color: #7C4DFF; color: white; border: none; outline: none; cursor: pointer; padding: 12px; border-radius: 50%; transition: background-color 0.3s, transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        #backToTopBtn:hover { background-color: #651FFF; transform: scale(1.1); }
+        
+        .theme-switch-wrapper { display: flex; align-items: center; gap: 0.5rem; }
+        .theme-switch { display: inline-block; height: 24px; position: relative; width: 48px; }
+        .theme-switch input { display:none; }
+        .slider { background-color: #ccc; bottom: 0; cursor: pointer; left: 0; position: absolute; right: 0; top: 0; transition: .4s; }
+        .slider:before { background-color: #fff; bottom: 2px; content: ""; height: 20px; left: 2px; position: absolute; transition: .4s; width: 20px; }
+        input:checked + .slider { background-color: #7C4DFF; } input:checked + .slider:before { transform: translateX(24px); }
+        .slider.round { border-radius: 34px; } .slider.round:before { border-radius: 50%; }
+
+        .favorite-btn.favorited .star-icon-fav { color: #FFC107; fill: #FFC107; }
+        .favorite-btn.pop { animation: pop 0.3s ease-out; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 50; animation: fadeIn 0.3s ease; }
+        
+        #notification-toast { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background-color: #2ecc71; color: white; padding: 12px 24px; border-radius: 8px; z-index: 101; transition: bottom 0.5s ease-in-out; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        #notification-toast.error { background-color: #e74c3c; }
+
+        .badge { font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; font-weight: 600; margin-left: 8px; }
+        .badge-new { background-color: #10B981; color: white; }
+        .badge-popular { background-color: #F59E0B; color: white; }
+
+        .tool-item:focus { outline: 2px solid #7C4DFF; outline-offset: 2px; border-radius: 4px; }
+
+        .footer-btn { 
+            background-color: transparent; 
+            border: 1px solid var(--card-border); 
+            padding: 8px 16px; 
+            border-radius: 8px; 
+            transition: all 0.2s; 
+            color: var(--text-secondary);
+        }
+        .footer-btn:hover { 
+            background-color: var(--input-bg); 
+            color: var(--text-primary); 
+            border-color: var(--text-primary);
+        }
+
+        .star-rating .star { color: #d1d5db; }
+        html.dark .star-rating .star { color: #4b5563; }
+        .star-rating .star.filled { color: #f59e0b; }
+        
+        .logo-fallback { display: flex; align-items: center; justify-content: center; border-radius: 0.25rem; background-color: var(--input-bg); color: var(--text-secondary); font-weight: bold; font-size: 0.75rem; line-height: 1rem; }
+
+        /* Featured Tools Carousel */
+        .featured-carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1rem; padding-bottom: 1rem; scrollbar-width: none; }
+        .featured-carousel::-webkit-scrollbar { display: none; } 
+        .featured-card { flex: 0 0 80%; max-width: 80%; scroll-snap-align: center; background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 1rem; padding: 1.5rem; transition: transform 0.3s ease; }
+        .featured-card:hover { transform: translateY(-5px); box-shadow: 0 0 15px var(--glow-color); }
+        @media (min-width: 640px) { .featured-card { flex-basis: 45%; max-width: 45%; } }
+        @media (min-width: 1024px) { .featured-card { flex-basis: 30%; max-width: 30%; } }
+
+        /* Command Palette */
+        #command-palette { background-color: var(--modal-bg); backdrop-filter: blur(12px); width: 100%; max-width: 600px; border-radius: 0.75rem; overflow: hidden; border: 1px solid var(--card-border); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        #command-palette-input { background-color: transparent; border: none; outline: none; width: 100%; padding: 1rem; font-size: 1.125rem; color: var(--text-primary); border-bottom: 1px solid var(--card-border); }
+        .command-item { padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+        .command-item.active, .command-item:hover { background-color: var(--input-bg); }
+        
+        .kbd-shortcut {
+            background-color: var(--input-bg);
+            border: 1px solid var(--card-border);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background-color: #4a4a6a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background-color: #7C4DFF; }
+
+    </style>
+</head>
+<body class="transition-colors duration-300">
+
+    <div id="app-loader">
+         <div class="container mx-auto px-4 py-8 md:py-12 animate-pulse">
+            <div class="flex justify-between items-center mb-16"><div class="h-10 w-32 rounded bg-[color:var(--skeleton-bg)]"></div><div class="h-16 w-1/2 rounded bg-[color:var(--skeleton-bg)]"></div><div class="h-8 w-24 rounded bg-[color:var(--skeleton-bg)]"></div></div>
+            <div class="mb-10 p-4 rounded-lg bg-[color:var(--card-bg)] border border-[color:var(--card-border)]"><div class="h-10 rounded bg-[color:var(--skeleton-bg)] mb-4"></div><div class="h-8 rounded bg-[color:var(--skeleton-bg)]"></div></div>
+            <div id="skeleton-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8"></div>
+        </div>
+    </div>
+
+    <div id="app-container" class="hidden">
+        <div class="container mx-auto px-4 py-8 md:py-12">
+            <div class="flex justify-between items-start md:items-center mb-10 md:mb-16">
+                <button id="suggest-tool-btn" class="hidden md:inline-block bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg transition-all hover:shadow-lg hover:shadow-purple-500/50">Suggest a Tool</button>
+                <header class="text-center flex-1 mx-4">
+                    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r" style="--tw-gradient-from: var(--header-gradient-from); --tw-gradient-to: var(--header-gradient-to);">AI Tools Directory</span>
+                        <span class="block text-[color:var(--text-secondary)] mt-2 text-lg">Find the best tools for 2025</span>
+                    </h1>
+                </header>
+                <div class="theme-switch-wrapper"><span class="text-sm text-[color:var(--text-secondary)] hidden md:inline">Theme</span><label class="theme-switch" for="checkbox"><input type="checkbox" id="checkbox" /><div class="slider round"></div></label></div>
+            </div>
+            <button id="suggest-tool-btn-mobile" class="md:hidden w-full mb-6 bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-lg transition-colors">Suggest a Tool</button>
+
+            <!-- Tool of the Day -->
+            <section id="tool-of-the-day" class="mb-12"></section>
+
+            <!-- Featured Tools -->
+            <section id="featured-tools-section" class="mb-12"></section>
+            
+            <!-- What's New -->
+            <section id="whats-new-section" class="mb-12"></section>
+
+            <!-- Recently Viewed -->
+            <section id="recently-viewed" class="mb-12"></section>
+    
+            <div id="filter-container" class="mb-8 md:mb-10 p-4 rounded-lg border border-[color:var(--card-border)]">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-4">
+                     <input type="text" id="searchInput" placeholder="একটি টুল খুঁজুন... (Press 'S' or Cmd+K)" class="w-full md:w-1/3 px-4 py-2 rounded-lg bg-[color:var(--input-bg)] border border-[color:var(--card-border)] focus:outline-none focus:ring-2 focus:ring-purple-500 text-[color:var(--text-primary)] transition-all duration-300">
+                     <div class="flex items-center gap-2 w-full md:w-auto">
+                        <button id="random-tool-btn" title="Discover a Random Tool (R)" class="p-2 rounded-lg bg-[color:var(--input-bg)] border border-[color:var(--card-border)] text-[color:var(--text-primary)] hover:bg-purple-500 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </button>
+                        <select id="sort-select" class="w-full md:w-auto px-4 py-2 rounded-lg bg-[color:var(--input-bg)] border border-[color:var(--card-border)] text-[color:var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <option value="default">Sort by</option>
+                            <option value="rating-high-low">Rating: High to Low</option>
+                            <option value="rating-low-high">Rating: Low to High</option>
+                            <option value="a-z">A-Z</option>
+                            <option value="z-a">Z-A</option>
+                        </select>
+                        <button id="clear-filters-btn" title="Clear Filters" class="p-2 rounded-lg bg-[color:var(--input-bg)] border border-[color:var(--card-border)] text-[color:var(--text-primary)] hover:bg-red-500 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        </button>
+                     </div>
+                </div>
+                <div id="categoryFilters" class="flex flex-wrap justify-center gap-2 md:gap-3 border-b border-[color:var(--card-border)] pb-4 mb-4"></div>
+                <div id="tagFilters" class="flex flex-wrap justify-center gap-2 md:gap-3"></div>
+            </div>
+    
+            <div id="tool-count-container" class="text-center mb-8 text-[color:var(--text-secondary)] font-medium"></div>
+            <main id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8"></main>
+            
+            <div id="no-results" class="hidden text-center py-16"><h3 class="text-2xl font-bold text-[color:var(--text-primary)]">কোনো ফলাফল পাওয়া যায়নি</h3><p class="text-[color:var(--text-secondary)] mt-2">অন্য কোনো কীওয়ার্ড দিয়ে চেষ্টা করুন।</p></div>
+            
+            <footer class="bg-[color:var(--input-bg)]/50 text-[color:var(--text-secondary)] mt-20 border-t border-[color:var(--card-border)] rounded-t-2xl">
+                <div class="container mx-auto px-4 py-12">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center md:text-left">
+                        <!-- Column 1: Brand Info -->
+                        <div class="md:col-span-2">
+                            <h3 class="text-2xl font-bold text-[color:var(--text-primary)] mb-2">AI Tools Directory</h3>
+                            <p class="max-w-md mx-auto md:mx-0">Discover the future of technology with the most comprehensive directory of AI tools for 2025. Curated for professionals, creators, and enthusiasts.</p>
+                        </div>
+                        <!-- Column 2: Quick Links -->
+                        <div>
+                            <h4 class="font-semibold text-[color:var(--text-primary)] mb-3">Quick Links</h4>
+                            <ul class="space-y-2">
+                                <li><a href="#featured-tools-section" class="hover:text-purple-400 transition-colors">Featured Tools</a></li>
+                                <li><a href="#whats-new-section" class="hover:text-purple-400 transition-colors">What's New</a></li>
+                                <li><a href="#" id="footer-suggest-btn" class="hover:text-purple-400 transition-colors">Suggest a Tool</a></li>
+                            </ul>
+                        </div>
+                        <!-- Column 3: Actions -->
+                        <div>
+                             <h4 class="font-semibold text-[color:var(--text-primary)] mb-3">Actions</h4>
+                             <div class="flex flex-col items-center md:items-start gap-2">
+                                <button id="export-favorites-btn" class="footer-btn w-full max-w-xs md:w-auto text-center md:text-left">Export Favorites</button>
+                                <button id="import-favorites-btn" class="footer-btn w-full max-w-xs md:w-auto text-center md:text-left">Import Favorites</button>
+                                <button id="shortcuts-guide-btn" class="footer-btn w-full max-w-xs md:w-auto text-center md:text-left">Shortcuts</button>
+                                <input type="file" id="import-file-input" class="hidden" accept=".json">
+                             </div>
+                        </div>
+                    </div>
+                    <div class="mt-12 border-t border-[color:var(--card-border)] pt-8 flex flex-col sm:flex-row justify-between items-center">
+                        <p class="text-sm">&copy; ২০২৫ - সর্বস্বত্ব সংরক্ষিত।</p>
+                        <div class="flex space-x-4 mt-4 sm:mt-0">
+                            <a href="https://github.com/jahidads" class="hover:text-purple-400 transition-colors" title="GitHub">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd" /></svg>
+                            </a>
+                            <a href="https://www.facebook.com/jahidads1" class="hover:text-purple-400 transition-colors" title="Facebook">
+                                <img class="w-6 h-6" src="https://img.icons8.com/?size=50&id=118468&format=png" alt="Facebook Logo"></img>
+                            </a>
+                            <a href="https://bd.linkedin.com/in/jahidads" class="hover:text-purple-400 transition-colors" title="LinkedIn">
+                                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.29 20h2.92V11.53H8.29V20zM9.75 9.94a1.47 1.47 0 1 0 0-2.94 1.47 1.47 0 0 0 0 2.94zM12.67 20h2.92v-4.76c0-1.29.92-1.89 1.62-1.89.69 0 1.4.53 1.4 1.85V20h2.91v-5.24c0-2.9-1.63-4.26-3.8-4.26-1.74 0-2.63 1-3.13 1.76h-.05V11.53h-2.92V20z" clip-rule="evenodd" /></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+    
+    <div id="tool-detail-modal" class="modal-overlay hidden"><div class="modal-content"><button class="absolute top-4 right-4 text-2xl font-bold close-modal">&times;</button><h2 id="modal-tool-name" class="text-2xl font-bold mb-2"></h2><div id="modal-tool-rating" class="star-rating mb-4"></div><p id="modal-tool-desc" class="text-[color:var(--text-secondary)] mb-6"></p><div class="flex gap-2"><a id="modal-tool-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center inline-block bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">Visit Tool</a><button id="modal-share-btn" class="p-2 bg-gray-200 dark:bg-gray-700 rounded-lg"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M15 8a3 3 0 10-2.977-2.63l-4.94 2.47a3 3 0 100 4.319l4.94 2.47a3 3 0 10.895-1.789l-4.94-2.47a3.027 3.027 0 000-.74l4.94-2.47C13.456 7.68 14.19 8 15 8z"></path></svg></button></div><div id="modal-recommendations" class="mt-6 border-t border-[color:var(--card-border)] pt-4"></div></div></div>
+    <div id="suggest-tool-modal" class="modal-overlay hidden"><div class="modal-content"><button class="absolute top-4 right-4 text-2xl font-bold close-modal">&times;</button><h2 class="text-2xl font-bold mb-4">Suggest a New Tool</h2><form id="suggest-form"><div class="mb-4"><label for="new-tool-name" class="block mb-2">Tool Name</label><input type="text" id="new-tool-name" required class="w-full p-2 rounded bg-[color:var(--input-bg)] border border-[color:var(--card-border)]"></div><div class="mb-4"><label for="new-tool-category" class="block mb-2">Category</label><input type="text" id="new-tool-category" required class="w-full p-2 rounded bg-[color:var(--input-bg)] border border-[color:var(--card-border)]"></div><button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">Submit Suggestion</button></form></div></div>
+    <div id="shortcuts-modal" class="modal-overlay hidden"><div class="modal-content"><button class="absolute top-4 right-4 text-2xl font-bold close-modal">&times;</button><h2 class="text-2xl font-bold mb-4">Keyboard Shortcuts</h2><ul class="space-y-2 text-[color:var(--text-secondary)]"><li class="flex items-center">Open Command Palette<span class="kbd-shortcut">⌘K</span> or <span class="kbd-shortcut">Ctrl+K</span></li><li class="flex items-center">Focus Search Bar <span class="kbd-shortcut">S</span> or <span class="kbd-shortcut">/</span></li><li class="flex items-center">Discover Random Tool <span class="kbd-shortcut">R</span></li><li class="flex items-center">Toggle Theme <span class="kbd-shortcut">T</span></li><li class="flex items-center">Close Modal/Popup <span class="kbd-shortcut">Esc</span></li></ul></div></div>
+    <div id="command-palette-modal" class="modal-overlay hidden"><div id="command-palette"><input id="command-palette-input" placeholder="Type a command or search..."><ul id="command-palette-list" class="max-h-80 overflow-y-auto"></ul></div></div>
+
+
+    <button id="backToTopBtn" title="উপরে যান"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" /></svg></button>
+    <div id="notification-toast"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lenis for smooth scrolling
+            const lenis = new Lenis();
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+            
+            const getEl = (id) => document.getElementById(id);
+            const toolsGrid = getEl('tools-grid');
+            const searchInput = getEl('searchInput');
+            const categoryFiltersContainer = getEl('categoryFilters');
+            const tagFiltersContainer = getEl('tagFilters');
+            const toolCountContainer = getEl('tool-count-container');
+            const noResultsContainer = getEl('no-results');
+            const backToTopBtn = getEl('backToTopBtn');
+            const themeToggle = getEl('checkbox');
+            const sortSelect = getEl('sort-select');
+            const clearFiltersBtn = getEl('clear-filters-btn');
+            const randomToolBtn = getEl('random-tool-btn');
+            
+            const toolDetailModal = getEl('tool-detail-modal');
+            const suggestToolModal = getEl('suggest-tool-modal');
+            const shortcutsModal = getEl('shortcuts-modal');
+            const commandPaletteModal = getEl('command-palette-modal');
+            const commandPaletteInput = getEl('command-palette-input');
+            const commandPaletteList = getEl('command-palette-list');
+
+            const suggestToolBtn = getEl('suggest-tool-btn');
+            const suggestToolBtnMobile = getEl('suggest-tool-btn-mobile');
+            const shortcutsGuideBtn = getEl('shortcuts-guide-btn');
+            const footerSuggestBtn = getEl('footer-suggest-btn');
+            const suggestForm = getEl('suggest-form');
+            
+            const exportBtn = getEl('export-favorites-btn');
+            const importBtn = getEl('import-favorites-btn');
+            const importFileInput = getEl('import-file-input');
+
+            const toolData = [
+                { category: '3D', tagClass: 'tag-3d', tools: [{name: 'Luma AI', logoDomain: 'lumalabs.ai', desc: 'Generate cinematic 3D videos and models from text.', badges: ['New'], rating: 4.8, tags: ['freemium']}, {name: 'Spline', logoDomain: 'spline.design', desc: 'A collaborative 3D design tool for the web.', rating: 4.7, tags: ['freemium']}, {name: 'Meshy', logoDomain: 'meshy.ai', desc: '3D generative AI for creating assets from text and images.', rating: 4.5, tags: ['freemium']}, {name: 'Masterpiece Studio', logoDomain: 'masterpiecestudio.com', desc: 'A complete suite of AI tools for 3D creation.', rating: 4.6, tags: ['paid']}] },
+                { category: 'AI AGENT', tagClass: 'tag-ai-agent', tools: [{name: 'Devin', logoDomain: 'cognition.ai', desc: 'The first AI software engineer, capable of complex tasks.', badges: ['Popular', 'New'], rating: 4.9, tags: ['coding', 'ai agent']}, {name: 'Fellou', logoDomain: 'fellou.com', desc: 'Deploy autonomous AI agents.', rating: 4.3}, {name: 'Abacus', logoDomain: 'abacus.ai', desc: 'Deploy autonomous AI agents.', rating: 4.2}, {name: 'Kortix', logoDomain: 'kortix.com', desc: 'Deploy autonomous AI agents.', rating: 4.1}, {name: 'Manus', logoDomain: 'manus.ai', desc: 'Deploy autonomous AI agents.', rating: 4.0}] },
+                { category: 'AI DETECTOR', tagClass: 'tag-ai-detector', tools: [{name: 'Originality.ai', logoDomain: 'originality.ai', desc: 'The most accurate AI checker for writers and content publishers.', rating: 4.6, tags: ['paid']}, {name: 'Copyleaks', logoDomain: 'copyleaks.com', desc: 'AI content detector and plagiarism checker.', rating: 4.5, tags: ['freemium']}, {name: 'GPTZero', logoDomain: 'gptzero.me', desc: 'The leading AI detector for checking AI-generated text.', rating: 4.7, tags: ['freemium']}] },
+                { category: 'AI MODEL', tagClass: 'tag-ai-model', tools: [{name: 'ChatGPT', logoDomain: 'openai.com', desc: 'The original AI chatbot that started the revolution.', badges: ['Popular'], rating: 4.9, tags: ['freemium']}, {name: 'Gemini', logoDomain: 'gemini.google.com', desc: 'Google\'s powerful, multimodal AI model.', badges: ['Popular'], rating: 4.9, tags: ['free']}, {name: 'Claude', logoDomain: 'claude.ai', desc: 'A next-generation AI assistant by Anthropic.', badges: ['Popular'], rating: 4.9, tags: ['freemium']}, {name: 'Perplexity AI', logoDomain: 'perplexity.ai', desc: 'Conversational search engine that answers questions directly.', rating: 4.8, tags: ['freemium']}, {name: 'Llama 3', logoDomain: 'meta.ai', desc: 'Open-source large language model by Meta.', badges: ['New'], rating: 4.9, tags: ['open-source']}, {name: 'Creatify', logoDomain: 'creatify.ai', desc: 'Generate creative content with powerful AI models.', badges: ['New'], rating: 4.8, tags: ['free', 'open-source']}] },
+                { category: 'AUDIO', tagClass: 'tag-audio', tools: [{name: 'ElevenLabs', logoDomain: 'elevenlabs.io', desc: 'High-quality AI voice generation and audio editing.', badges: ['Popular'], rating: 4.9, tags: ['freemium']}, {name: 'Audo Studio', logoDomain: 'audo.ai', desc: 'AI audio cleaning and enhancement for crystal clear sound.', rating: 4.6, tags: ['freemium']}, {name: 'Krisp', logoDomain: 'krisp.ai', desc: 'AI noise-canceling app for clear online meetings.', rating: 4.7, tags: ['freemium']}, {name: 'Podcastle', logoDomain: 'podcastle.ai', desc: 'AI-powered podcasting platform for recording and editing.', rating: 4.5, tags: ['freemium']}, {name: 'Lovo', logoDomain: 'lovo.ai', desc: 'AI audio tools like Lovo.', rating: 4.5}] },
+                { category: 'AVATAR GENERATION', tagClass: 'tag-avatar-generation', tools: [{name: 'Synthesia', logoDomain: 'synthesia.io', desc: 'AI video generation platform that creates videos with AI avatars.', badges: ['Popular'], rating: 4.8, tags: ['paid']}, {name: 'HeyGen', logoDomain: 'heygen.com', desc: 'AI video generator with customizable avatars and voice cloning.', rating: 4.7, tags: ['freemium']}, {name: 'D-ID', logoDomain: 'd-id.com', desc: 'Animate photos and create videos with speaking AI avatars.', rating: 4.5, tags: ['freemium']}] },
+                { category: 'BUSINESS', tagClass: 'tag-business', tools: [{name: 'Zapier', logoDomain: 'zapier.com', desc: 'Automate workflows between your apps with AI.', badges: ['Popular'], rating: 4.9, tags: ['automation', 'productivity']}, {name: 'Airtable AI', logoDomain: 'airtable.com', desc: 'Build AI-powered apps and workflows on a connected data platform.', rating: 4.7, tags: ['database', 'productivity']}, {name: 'Salesforce Einstein', logoDomain: 'salesforce.com', desc: 'The first comprehensive AI for CRM.', rating: 4.8, tags: ['crm', 'enterprise']}] },
+                { category: 'CHATBOT', tagClass: 'tag-chatbot', tools: [{name: 'Poe', logoDomain: 'poe.com', desc: 'Access multiple AI models like ChatGPT, Gemini, and Claude in one app.', badges: ['Popular'], rating: 4.8, tags: ['freemium']}, {name: 'Character.AI', logoDomain: 'character.ai', desc: 'Create and talk to hyper-realistic AI characters.', rating: 4.7, tags: ['freemium']}, {name: 'Deepseek', logoDomain: 'deepseek.com', desc: 'Build and deploy intelligent chatbots.', rating: 4.5}, {name: 'Qwen', logoDomain: 'qwen.aliyun.com', desc: 'Build and deploy intelligent chatbots.', rating: 4.4}] },
+                { category: 'CODE ASSISTANT', tagClass: 'tag-code-assistant', tools: [{name: 'GitHub Copilot', logoDomain: 'github.com', desc: 'Your AI pair programmer, built into your editor.', badges: ['Popular'], rating: 4.9, tags: ['paid', 'open-source']}, {name: 'v0.dev', logoDomain: 'v0.dev', desc: 'Generate React code from text prompts and images.', badges: ['New'], rating: 4.8, tags: ['frontend', 'design']}, {name: 'Cursor', logoDomain: 'cursor.sh', desc: 'The AI-first code editor for building software faster.', rating: 4.9, tags: ['editor']}, {name: 'Amazon CodeWhisperer', logoDomain: 'aws.amazon.com', desc: 'Build applications faster with the AI coding companion.', rating: 4.7, tags: ['free', 'enterprise']}, {name: 'Codeium', logoDomain: 'codeium.com', desc: 'The modern coding superpower, a free AI code completion tool.', badges: ['New'], rating: 4.8, tags: ['free']}, {name: 'Tabnine', logoDomain: 'tabnine.com', desc: 'AI assistant for software developers.', rating: 4.6}, {name: 'Replit', logoDomain: 'replit.com', desc: 'A collaborative browser-based IDE.', rating: 4.7}] },
+                { category: 'DESIGN', tagClass: 'tag-design', tools: [{name: 'Canva', logoDomain: 'canva.com', desc: 'Design anything. From logos and social media content to documents and presentations.', badges: ['Popular'], rating: 4.9, tags: ['design', 'freemium']}, {name: 'Kittl', logoDomain: 'kittl.com', desc: 'The intuitive design platform for creating stunning graphics.', badges: ['New'], rating: 4.7, tags: ['design', 'freemium']}, {name: 'Microsoft Designer', logoDomain: 'designer.microsoft.com', desc: 'Stunning designs in a flash with the power of AI.', rating: 4.6, tags: ['design', 'free']}, {name: 'Beautiful.ai', logoDomain: 'beautiful.ai', desc: 'The first presentation maker that designs for you.', rating: 4.5, tags: ['design', 'paid']}]},
+                { category: 'E-COMMERCE', tagClass: 'tag-e-commerce', tools: [{name: 'Triple Whale', logoDomain: 'triplewhale.com', desc: 'AI analytics and operating system for e-commerce brands.', rating: 4.8, tags: ['paid']}, {name: 'Octane AI', logoDomain: 'octaneai.com', desc: 'AI quiz and survey builder to personalize the shopping experience.', rating: 4.6, tags: ['paid']}, {name: 'Hypotenuse AI', logoDomain: 'hypotenuse.ai', desc: 'AI product description and marketing copy generator.', rating: 4.5, tags: ['freemium']}] },
+                { category: 'EDUCATION', tagClass: 'tag-education', tools: [{name: 'Khanmigo', logoDomain: 'khanacademy.org', desc: 'AI-powered tutor and teaching assistant from Khan Academy.', rating: 4.7, tags: ['learning']}, {name: 'Socratic by Google', logoDomain: 'socratic.org', desc: 'Google\'s AI-powered learning app to help with homework.', rating: 4.6, tags: ['learning', 'free']}, {name: 'Duolingo', logoDomain: 'duolingo.com', desc: 'Learn a new language with the help of AI-powered lessons.', badges: ['Popular'], rating: 4.8, tags: ['learning', 'freemium']}] },
+                { category: 'FINANCE', tagClass: 'tag-finance', tools: [{name: 'StockGPT', logoDomain: 'stockgpt.ai', desc: 'AI-powered search and analysis for financial data.', rating: 4.5, tags: ['free']}, {name: 'Julius AI', logoDomain: 'julius.ai', desc: 'AI data analyst to analyze spreadsheets and create visualizations.', rating: 4.6, tags: ['freemium']}, {name: 'Finary', logoDomain: 'finary.com', desc: 'AI-powered financial planner to manage your wealth.', rating: 4.7, tags: ['paid']}, {name: 'Durable', logoDomain: 'durable.co', desc: 'AI tools for managing small business finances.', rating: 4.4, tags: ['paid']}] },
+                { category: 'HR', tagClass: 'tag-hr', tools: [{name: 'HireVue', logoDomain: 'hirevue.com', desc: 'AI-powered hiring platform for video interviews and assessments.', rating: 4.6, tags: ['hiring', 'enterprise']}, {name: 'Paradox (Olivia)', logoDomain: 'paradox.ai', desc: 'Conversational AI assistant for recruiting and HR.', rating: 4.7, tags: ['hiring', 'automation']}, {name: 'Eightfold.ai', logoDomain: 'eightfold.ai', desc: 'The Talent Intelligence Platform to hire and retain a diverse global workforce.', rating: 4.8, tags: ['hiring', 'talent management']}]},
+                { category: 'IMAGE', tagClass: 'tag-image', tools: [{name: 'DALL-E 3', logoDomain: 'openai.com', desc: 'AI image generation from text by OpenAI, integrated into ChatGPT.', badges: ['Popular'], rating: 4.9, tags: ['paid']}, {name: 'Adobe Firefly', logoDomain: 'adobe.com', desc: 'Adobe\'s family of creative generative AI models.', badges: ['Popular'], rating: 4.8, tags: ['image', 'design', 'freemium']}, {name: 'Stable Diffusion', logoDomain: 'stability.ai', desc: 'Open-source text-to-image model for ultimate creative freedom.', rating: 4.8, tags: ['open-source']}, {name: 'Playground AI', logoDomain: 'playground.com', desc: 'Free-to-use online AI image creator.', rating: 4.6, tags: ['image', 'free']}, {name: 'Clipdrop', logoDomain: 'clipdrop.co', desc: 'An ecosystem of apps, plugins & resources for all creators.', rating: 4.6, tags: ['freemium']}, {name: 'Krea AI', logoDomain: 'krea.ai', desc: 'Real-time AI image generation and enhancement.', badges: ['New'], rating: 4.7, tags: ['freemium']}, {name: 'Magnific AI', logoDomain: 'magnific.ai', desc: 'The most advanced AI image upscaler and enhancer.', rating: 4.8, tags: ['paid']}, {name: 'Leonardo', logoDomain: 'leonardo.ai', desc: 'Generate breathtaking images from text prompts with Leonardo AI.', rating: 4.8, tags: ['freemium']}, {name: 'Midjourney', logoDomain: 'midjourney.com', desc: 'An independent research lab exploring new mediums of thought.', badges: ['Popular'], rating: 4.9, tags: ['paid']}] },
+                { category: 'LEGAL', tagClass: 'tag-legal', tools: [{name: 'Harvey AI', logoDomain: 'harvey.ai', desc: 'Generative AI for elite law firms.', badges: ['New'], rating: 4.8, tags: ['legal', 'enterprise']}, {name: 'CoCounsel', logoDomain: 'casetext.com', desc: 'The AI legal assistant from Casetext for legal research and drafting.', rating: 4.7, tags: ['legal', 'research']}, {name: 'Spellbook', logoDomain: 'spellbook.legal', desc: 'Drafts contracts 3x faster with AI.', rating: 4.6, tags: ['legal', 'contracts']}]},
+                { category: 'LOGO', tagClass: 'tag-logo', tools: [{name: 'StockIMG', logoDomain: 'stockimg.ai'}, {name: 'Looka', logoDomain: 'looka.com'}, {name: 'Brandmark', logoDomain: 'brandmark.io'}, {name: 'LogoAI', logoDomain: 'logoai.com'}].map((tool, i) => ({...tool, desc: `Generate professional logos in seconds with ${tool.name}'s AI capabilities.`, rating: 4.3 + i * 0.1, tags: ['freemium', 'design']})) },
+                { category: 'MARKETING', tagClass: 'tag-marketing', tools: [{name: 'HubSpot AI', logoDomain: 'hubspot.com', desc: 'AI tools to help marketers, sales, and service teams.', rating: 4.7, tags: ['freemium']}, {name: 'Klaviyo', logoDomain: 'klaviyo.com', desc: 'AI-powered email and SMS marketing automation.', badges: ['Popular'], rating: 4.8, tags: ['email', 'marketing']}, {name: 'Flick', logoDomain: 'flick.tech', desc: 'AI-powered social media marketing assistant.', rating: 4.5, tags: ['freemium']}] },
+                { category: 'Meeting', tagClass: 'tag-meeting', tools: [{name: 'TLDV', logoDomain: 'tldv.io'}, {name: 'Otter', logoDomain: 'otter.ai'}, {name: 'Fireflies', logoDomain: 'fireflies.ai'}, {name: 'ActivityPro', logoDomain: 'activitypro.com'}].map((tool, i) => ({...tool, desc: `AI meeting assistants like ${tool.name} to transcribe, summarize, and analyze conversations.`, rating: 4.5 + i * 0.1, tags: ['freemium']})) },
+                { category: 'MUSIC', tagClass: 'tag-music', tools: [{name: 'Suno', logoDomain: 'suno.com', desc: 'Create original, royalty-free music with the power of Suno AI.', badges: ['Popular'], rating: 4.9, tags: ['freemium']}, {name: 'Udio', logoDomain: 'udio.com', desc: 'AI music generation for artists and creators.', badges: ['New'], rating: 4.8, tags: ['freemium']}, {name: 'Tempolor', logoDomain: 'tempolor.com', desc: 'Create music with Tempolor.', rating: 4.2}, {name: 'Mureka', logoDomain: 'mureka.com', desc: 'Create music with Mureka.', rating: 4.3, tags: ['open-source']}] },
+                { category: 'PRODUCTIVITY', tagClass: 'tag-productivity', tools: [{name: 'Notion AI', logoDomain: 'notion.so', desc: 'Write faster, think bigger, and augment creativity.', badges: ['Popular'], rating: 4.9, tags: ['freemium']}, {name: 'Motion', logoDomain: 'motion.app', desc: 'Automatically plans your day, schedules meetings, and builds to-do lists.', rating: 4.7, tags: ['paid']}, {name: 'Reclaim.ai', logoDomain: 'reclaim.ai', desc: 'AI calendar assistant for smart time blocking.', rating: 4.7, tags: ['productivity', 'scheduling']}, {name: 'Sunsama', logoDomain: 'sunsama.com', desc: 'A daily planner for calm, focused work.', rating: 4.8, tags: ['productivity', 'planning']}, {name: 'Tome', logoDomain: 'tome.app', desc: 'The AI-powered storytelling format for work and ideas.', rating: 4.6, tags: ['freemium']}, {name: 'ClickUp', logoDomain: 'clickup.com', desc: 'AI-powered project management to boost team productivity.', rating: 4.8, tags: ['freemium']}] },
+                { category: 'Research', tagClass: 'tag-research', tools: [{name: 'Consensus', logoDomain: 'consensus.app', desc: 'AI-powered search engine for scientific research.', rating: 4.7, tags: ['freemium']}, {name: 'Elicit', logoDomain: 'elicit.com', desc: 'The AI Research Assistant to automate research workflows.', rating: 4.6, tags: ['freemium']}, {name: 'YOU', logoDomain: 'you.com'}, {name: 'Grok', logoDomain: 'grok.x.ai'}, {name: 'SciSpace', logoDomain: 'typeset.io'}].map((tool, i) => ({...tool, desc: tool.desc || `A powerful AI tool for ${tool.name} to accelerate research.`, rating: tool.rating || 4.5, tags: tool.tags || ['freemium']})) },
+                { category: 'SALES', tagClass: 'tag-sales', tools: [{name: 'Lavender', logoDomain: 'lavender.ai', desc: 'AI email assistant to help you write better sales emails, faster.', badges: ['Popular'], rating: 4.8, tags: ['sales', 'email']}, {name: 'Apollo.io', logoDomain: 'apollo.io', desc: 'The leading B2B database with an all-in-one sales platform.', rating: 4.7, tags: ['sales', 'prospecting']}, {name: 'Clay', logoDomain: 'clay.com', desc: 'Find and enrich leads from any source, automatically.', rating: 4.6, tags: ['sales', 'prospecting']}]},
+                { category: 'SEO', tagClass: 'tag-seo', tools: [{name: 'Surfer SEO', logoDomain: 'surferseo.com', desc: 'AI-powered SEO content optimization to rank higher.', badges: ['Popular'], rating: 4.8, tags: ['paid', 'seo']}, {name: 'Frase.io', logoDomain: 'frase.io', desc: 'AI content writing and optimization tool for SEO success.', rating: 4.7, tags: ['seo', 'paid']}, {name: 'NeuronWriter', logoDomain: 'neuronwriter.com', desc: 'Content optimization with NLP-driven recommendations.', rating: 4.6, tags: ['seo', 'paid']}, {name: 'SEMRush', logoDomain: 'semrush.com', desc: 'All-in-one marketing toolkit with powerful AI features.', rating: 4.8, tags: ['seo', 'marketing', 'paid']}]},
+                { category: 'SLIDES', tagClass: 'tag-slides', tools: [{name: 'Gamma', logoDomain: 'gamma.app', desc: 'A new way to present ideas, powered by AI.', badges: ['Popular'], rating: 4.8, tags: ['freemium', 'design']}, {name: 'PopAI', logoDomain: 'popai.pro', desc: 'Your personal AI workspace for creativity and productivity.', rating: 4.5, tags: ['freemium']}, {name: 'Prezi', logoDomain: 'prezi.com', desc: 'Create engaging, moving presentations that captivate your audience.', rating: 4.4, tags: ['freemium', 'design']}] },
+                { category: 'UI/UX', tagClass: 'tag-ui-ux', tools: [{name: 'Recraft', logoDomain: 'recraft.ai', desc: 'AI-powered tool for generating stunning vector art and illustrations.', rating: 4.9, tags: ['freemium', 'design']}, {name: 'Uizard', logoDomain: 'uizard.io', desc: 'Design mobile apps, web apps, and websites in minutes with AI.', badges: ['Popular'], rating: 4.7, tags: ['freemium', 'design']}, {name: 'Galileo AI', logoDomain: 'galileo.ai', desc: 'Generate editable UI designs from a simple text description.', badges: ['New'], rating: 4.6, tags: ['design', 'prototype']}, {name: 'Khroma', logoDomain: 'khroma.co', desc: 'The AI color tool for designers to discover and save color combinations.', rating: 4.5, tags: ['free', 'design']}, {name: 'Freepik', logoDomain: 'freepik.com', desc: 'AI image generator and resource library for all your creative projects.', rating: 4.6, tags: ['freemium']}] },
+                { category: 'UI/UX Design', tagClass: 'tag-ui-ux-design', tools: [{name: 'Figma', logoDomain: 'figma.com', desc: 'The collaborative interface design tool, built for the web.', badges: ['Popular'], rating: 4.9, tags: ['freemium', 'design', 'collaboration']}, {name: 'Sketch', logoDomain: 'sketch.com', desc: 'The definitive app for digital design on macOS.', rating: 4.7, tags: ['paid', 'design']}, {name: 'Adobe XD', logoDomain: 'adobe.com', desc: 'Design, prototype, and share user experiences for web, mobile, and more.', rating: 4.6, tags: ['freemium', 'design', 'prototype']}, {name: 'InVision', logoDomain: 'invisionapp.com', desc: 'The digital product design platform used to make the world’s best customer experiences.', rating: 4.5, tags: ['freemium', 'prototype', 'collaboration']}]},
+                { category: 'VIDEO', tagClass: 'tag-video', tools: [{name: 'Pika', logoDomain: 'pika.art', desc: 'Idea to video. Generate and edit videos with AI.', badges: ['Popular', 'New'], rating: 4.9, tags: ['video', 'freemium']}, {name: 'Kling AI', logoDomain: 'kling.kuaishou.com', badges: ['New']}, {name: 'Skyreels', logoDomain: 'skyreels.ai'}, {name: 'Higgsfield', logoDomain: 'higgsfield.com'}, {name: 'PixVerse', logoDomain: 'pixverse.ai'}].map((tool, i) => ({...tool, desc: tool.desc || `Transform your text into stunning videos using ${tool.name} AI.`, rating: tool.rating || (4.5 + i * 0.1), tags: tool.tags || ['freemium']})) },
+                { category: 'VIDEO EDITING', tagClass: 'tag-video-editing', tools: [{name: 'Runway', logoDomain: 'runwayml.com', desc: 'Gen-2 text-to-video and a full suite of AI magic tools.', badges: ['Popular'], rating: 4.8, tags: ['freemium']}, {name: 'Descript', logoDomain: 'descript.com', desc: 'AI-powered video and podcast editing with overdub.', rating: 4.7, tags: ['freemium']}, {name: 'CapCut', logoDomain: 'capcut.com', desc: 'Easy-to-use video editor with powerful AI features.', badges: ['Popular'], rating: 4.7, tags: ['video editing', 'free']}, {name: 'Pictory', logoDomain: 'pictory.ai', desc: 'Create and edit professional quality videos using text.', rating: 4.5, tags: ['video editing', 'freemium']}, {name: 'Veed.io', logoDomain: 'veed.io', desc: 'Online video editor with powerful AI features.', rating: 4.5, tags: ['freemium']}, {name: 'Opus Clip', logoDomain: 'opus.pro', desc: 'Turns long videos into viral short clips with AI.', rating: 4.6, tags: ['freemium']}] },
+                { category: 'WEBSITES', tagClass: 'tag-websites', tools: [{name: '10Web', logoDomain: '10web.io'}, {name: 'Durable', logoDomain: 'durable.co'}, {name: 'Typedream', logoDomain: 'typedream.com'}].map((tool, i) => ({...tool, desc: `Build websites faster with AI-powered builders like ${tool.name}.`, rating: 4.5 + i * 0.1, tags: ['freemium']})) },
+                { category: 'WRITING', tagClass: 'tag-writing', tools: [{name: 'Jasper', logoDomain: 'jasper.ai', desc: 'The best AI copywriter and content generator for teams.', badges: ['Popular'], rating: 4.9, tags: ['paid']}, {name: 'Grammarly', logoDomain: 'grammarly.com', desc: 'Your AI writing assistant for clear, effective communication.', badges: ['Popular'], rating: 4.9, tags: ['freemium']}, {name: 'QuillBot', logoDomain: 'quillbot.com', desc: 'AI-powered paraphrasing tool that rewrites sentences, paragraphs, or articles.', rating: 4.7, tags: ['freemium']}, {name: 'DeepL Write', logoDomain: 'deepl.com', desc: 'AI writing assistant to improve your text\'s style and tone.', rating: 4.8, tags: ['writing', 'freemium']}, {name: 'Wordtune', logoDomain: 'wordtune.com', desc: 'Your personal writing assistant and editor.', rating: 4.6, tags: ['freemium']}, {name: 'Lex', logoDomain: 'lex.page', desc: 'A modern, AI-powered word processor for writers.', rating: 4.5, tags: ['free']}, {name: 'Rytr', logoDomain: 'rytr.me'}, {name: 'CopyAI', logoDomain: 'copy.ai'}, {name: 'Sudowrite', logoDomain: 'sudowrite.com'}, {name: 'Writesonic', logoDomain: 'writesonic.com'}].map((tool, i) => ({...tool, desc: tool.desc || `Enhance your writing with AI assistants like ${tool.name} for any content.`, rating: tool.rating || (4.6 + i * 0.05), tags: tool.tags || ['freemium']})) },
+                { category: 'X', tagClass: 'tag-x', tools: [{name: 'Typefully', logoDomain: 'typefully.com'}, {name: 'Hypefury', logoDomain: 'hypefury.com'}, {name: 'Metricool', logoDomain: 'metricool.com'}, {name: 'Tribescaler', logoDomain: 'tribescaler.com'}].map((tool, i) => ({...tool, desc: `Grow your social media presence on X with AI tools like ${tool.name}.`, rating: 4.5 + i * 0.1, tags: ['freemium']})) }
+            ];
+
+            let currentCategory = 'all';
+            let activeTags = [];
+            let favorites = JSON.parse(localStorage.getItem('favoriteTools')) || [];
+            let recentlyViewed = JSON.parse(localStorage.getItem('recentlyViewedTools')) || [];
+            const allTools = toolData.flatMap(c => c.tools.map(t => ({...t, category: c.category, tagClass: c.tagClass })));
+
+            const copyIcon = `<svg class="w-5 h-5 text-[color:var(--text-secondary)]/70 group-hover:text-[color:var(--text-primary)] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>`;
+            const starIconFav = `<svg class="star-icon-fav w-5 h-5 text-gray-500 group-hover:text-yellow-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.196-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.783-.57-.38-1.81.588-1.81h4.914a1 1 0 00.95-.69l1.519-4.674z"></path></svg>`;
+            
+            const showNotification = (message, isError = false) => {
+                const toast = getEl('notification-toast');
+                toast.textContent = message;
+                toast.classList.toggle('error', isError);
+                toast.style.bottom = '20px';
+                setTimeout(() => { toast.style.bottom = '-100px'; }, 3000);
+            };
+
+            const renderSkeletonLoader = () => {
+                getEl('skeleton-grid').innerHTML = Array(12).fill('').map(() => `
+                    <div class="rounded-2xl p-6 bg-[color:var(--card-bg)] border border-[color:var(--card-border)]">
+                        <div class="h-6 w-1/3 rounded bg-[color:var(--skeleton-bg)] mb-4"></div>
+                        <div class="space-y-3">
+                            <div class="h-4 rounded bg-[color:var(--skeleton-bg)]"></div>
+                            <div class="h-4 rounded w-5/6 bg-[color:var(--skeleton-bg)]"></div>
+                            <div class="h-4 rounded w-4/6 bg-[color:var(--skeleton-bg)]"></div>
+                        </div>
+                    </div>`).join('');
+            };
+            
+            const renderStars = (rating) => {
+                let starsHTML = '';
+                for (let i = 1; i <= 5; i++) {
+                    starsHTML += `<svg class="w-4 h-4 star ${i <= Math.round(rating) ? 'filled' : ''}" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>`;
+                }
+                return `<div class="flex items-center star-rating">${starsHTML}<span class="text-xs text-[color:var(--text-secondary)] ml-1">${rating.toFixed(1)}</span></div>`;
+            };
+
+            const getLogoHTML = (tool, sizeClass = "w-5 h-5") => {
+                const logoUrl = `https://icon.horse/icon/${tool.logoDomain}`;
+                return `<div class="${sizeClass} flex-shrink-0 flex items-center justify-center">
+                            <img src="${logoUrl}" alt="${tool.name} logo" class="w-full h-full object-contain rounded-sm" onerror="this.parentElement.innerHTML = '<div class=\\'${sizeClass} logo-fallback\\'>${tool.name.charAt(0)}</div>'">
+                        </div>`;
+            };
+
+            function renderTools(dataToRender) {
+                toolsGrid.innerHTML = '';
+                let totalTools = dataToRender.reduce((sum, cat) => sum + cat.tools.length, 0);
+
+                noResultsContainer.classList.toggle('hidden', totalTools > 0);
+                toolsGrid.classList.toggle('hidden', totalTools === 0);
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+                }, { threshold: 0.1 });
+
+                dataToRender.forEach((item) => {
+                    if (item.tools.length > 0) {
+                        const card = document.createElement('div');
+                        card.className = 'tool-card rounded-2xl p-6 flex flex-col';
+                        
+                        let toolListHTML = item.tools.map(tool => {
+                            const isFavorited = favorites.includes(tool.name);
+                            const badgesHTML = tool.badges ? tool.badges.map(b => `<span class="badge badge-${b.toLowerCase()}">${b}</span>`).join('') : '';
+                            return `
+                                <li class="tool-item group flex justify-between items-center relative py-1" tabindex="0">
+                                    <div class="flex items-center space-x-3 flex-1 min-w-0">
+                                        ${getLogoHTML(tool)}
+                                        <div class="flex-1 min-w-0">
+                                            <span class="tool-name-span cursor-pointer text-[color:var(--text-primary)] font-medium hover:text-purple-400 transition-colors truncate block" data-tool='${JSON.stringify(tool)}'>
+                                                ${tool.name} ${badgesHTML}
+                                            </span>
+                                            ${renderStars(tool.rating)}
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center ml-2">
+                                        <button class="favorite-btn p-1 ${isFavorited ? 'favorited' : ''}" data-tool="${tool.name}" title="Add to favorites">${starIconFav}</button>
+                                        <button class="copy-btn p-1" title="Copy name: ${tool.name}" data-tool-name="${tool.name}">${copyIcon}</button>
+                                    </div>
+                                </li>`;
+                        }).join('');
+                        card.innerHTML = `<div class="mb-4"><span class="inline-block px-3 py-1 text-sm font-bold rounded-full ${item.tagClass}">${item.category}</span></div><ul class="space-y-1">${toolListHTML}</ul>`;
+                        toolsGrid.appendChild(card);
+                        observer.observe(card);
+                    }
+                });
+                toolCountContainer.textContent = `Showing ${totalTools} of ${allTools.length} tools`;
+            }
+
+            function applyFilters() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const sortValue = sortSelect.value;
+                let filteredData = JSON.parse(JSON.stringify(toolData));
+
+                if (currentCategory === 'favorites') {
+                    filteredData = filteredData.map(c => ({...c, tools: c.tools.filter(t => favorites.includes(t.name))})).filter(c => c.tools.length > 0);
+                } else if (currentCategory !== 'all') {
+                    filteredData = filteredData.filter(item => item.category.toLowerCase() === currentCategory);
+                }
+
+                if (activeTags.length > 0) {
+                    filteredData = filteredData.map(c => ({...c, tools: c.tools.filter(t => t.tags && activeTags.every(tag => t.tags.includes(tag))) })).filter(c => c.tools.length > 0);
+                }
+
+                if (searchTerm) {
+                    filteredData = filteredData.map(c => ({...c, tools: c.tools.filter(t => t.name.toLowerCase().includes(searchTerm))})).filter(c => c.tools.length > 0);
+                }
+                
+                if (sortValue !== 'default') {
+                    filteredData.forEach(c => {
+                        c.tools.sort((a, b) => {
+                            if (sortValue === 'a-z') return a.name.localeCompare(b.name);
+                            if (sortValue === 'z-a') return b.name.localeCompare(a.name);
+                            if (sortValue === 'rating-high-low') return b.rating - a.rating;
+                            if (sortValue === 'rating-low-high') return a.rating - b.rating;
+                            return 0;
+                        });
+                    });
+                }
+                
+                renderTools(filteredData);
+            }
+            
+            function createCategoryAndTagButtons() {
+                const categories = ['All', 'Favorites', ...new Set(toolData.map(item => item.category))];
+                categoryFiltersContainer.innerHTML = categories.map(c => `<button class="filter-btn px-4 py-2 text-sm font-semibold rounded-lg ${c.toLowerCase() === 'all' ? 'active' : ''}" data-category="${c.toLowerCase()}">${c === 'All' ? 'All Categories' : c}</button>`).join('');
+
+                const allTags = [...new Set(allTools.flatMap(t => t.tags || []))];
+                tagFiltersContainer.innerHTML = allTags.map(tag => `<button class="tag-filter-btn px-3 py-1 text-xs font-semibold rounded-full capitalize" data-tag="${tag}">${tag}</button>`).join('');
+            }
+
+            function getRecommendations(currentTool) {
+                return allTools
+                    .filter(tool => tool.name !== currentTool.name && tool.category === currentTool.category)
+                    .sort((a, b) => b.rating - a.rating)
+                    .slice(0, 3);
+            }
+
+            function openToolModal(tool) {
+                if (!tool || !tool.name) return;
+                const fullTool = allTools.find(t => t.name === tool.name);
+                if (!fullTool) return;
+
+                addToRecentlyViewed(fullTool);
+                getEl('modal-tool-name').innerHTML = `<div class="flex items-center gap-3">${getLogoHTML(fullTool, "w-8 h-8")}<span class="truncate">${fullTool.name}</span></div>`;
+                getEl('modal-tool-rating').innerHTML = renderStars(fullTool.rating);
+                getEl('modal-tool-desc').textContent = fullTool.desc;
+                getEl('modal-tool-link').href = `https://www.google.com/search?q=${encodeURIComponent(fullTool.name + ' AI tool')}`;
+                getEl('modal-share-btn').dataset.toolName = fullTool.name;
+                
+                const recommendations = getRecommendations(fullTool);
+                const recommendationsContainer = getEl('modal-recommendations');
+                if (recommendations.length > 0) {
+                    recommendationsContainer.innerHTML = `<h3 class="font-bold mb-2">You Might Also Like:</h3>` + recommendations.map(rec => 
+                        `<div class="p-2 rounded-lg bg-[color:var(--input-bg)] flex justify-between items-center mb-2 cursor-pointer hover:bg-purple-200 dark:hover:bg-purple-800" data-tool='${JSON.stringify(rec)}'>
+                            <div class="flex items-center gap-2 min-w-0">
+                                ${getLogoHTML(rec, "w-6 h-6")}
+                                <div class="min-w-0">
+                                    <p class="font-semibold truncate">${rec.name}</p>
+                                    <p class="text-xs text-[color:var(--text-secondary)]">${rec.category}</p>
+                                </div>
+                            </div>
+                            ${renderStars(rec.rating)}
+                        </div>`
+                    ).join('');
+                    recommendationsContainer.querySelectorAll('[data-tool]').forEach(el => el.addEventListener('click', e => {
+                        closeModal(toolDetailModal);
+                        setTimeout(() => openToolModal(JSON.parse(e.currentTarget.dataset.tool)), 300);
+                    }));
+                } else {
+                    recommendationsContainer.innerHTML = '';
+                }
+
+                toolDetailModal.classList.remove('hidden');
+            }
+
+            function renderToolOfTheDay() {
+                const randomIndex = Math.floor(Math.random() * allTools.length);
+                const tool = allTools[randomIndex];
+                
+                const container = getEl('tool-of-the-day');
+                container.innerHTML = `
+                    <h2 class="text-2xl font-bold text-center mb-4">✨ Tool of the Day ✨</h2>
+                    <div class="p-6 rounded-2xl bg-[color:var(--card-bg)] border border-[color:var(--card-border)] flex flex-col md:flex-row items-center gap-6 cursor-pointer hover:shadow-lg transition-shadow" data-tool='${JSON.stringify(tool)}'>
+                        ${getLogoHTML(tool, 'w-16 h-16')}
+                        <div class="flex-1 text-center md:text-left">
+                            <div class="flex items-center justify-center md:justify-start mb-2"><h3 class="text-2xl font-bold">${tool.name}</h3><span class="ml-3 inline-block px-3 py-1 text-sm font-bold rounded-full ${tool.tagClass}">${tool.category}</span></div>
+                            <div class="mb-2 flex justify-center md:justify-start">${renderStars(tool.rating)}</div>
+                            <p class="text-[color:var(--text-secondary)]">${tool.desc}</p>
+                        </div>
+                        <button class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg transition-colors mt-4 md:mt-0">View Details</button>
+                    </div>`;
+                container.querySelector('div[data-tool]').addEventListener('click', (e) => openToolModal(JSON.parse(e.currentTarget.dataset.tool)));
+            }
+            
+            function renderFeaturedTools() {
+                const featuredTools = allTools.filter(t => t.badges && t.badges.includes('Popular')).slice(0, 6);
+                const container = getEl('featured-tools-section');
+
+                if (featuredTools.length > 0) {
+                    const carouselHTML = featuredTools.map(tool => `
+                        <div class="featured-card cursor-pointer" data-tool='${JSON.stringify(tool)}'>
+                            <div class="flex items-center gap-4 mb-3">
+                                ${getLogoHTML(tool, 'w-10 h-10')}
+                                <div>
+                                    <h4 class="font-bold text-lg">${tool.name}</h4>
+                                    <p class="text-sm text-[color:var(--text-secondary)]">${tool.category}</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[color:var(--text-secondary)] mb-3">${tool.desc.substring(0, 70)}...</p>
+                            ${renderStars(tool.rating)}
+                        </div>
+                    `).join('');
+                    
+                    container.innerHTML = `
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <h2 class="text-2xl font-bold">Featured Tools</h2>
+                                <p class="text-[color:var(--text-secondary)]">Popular tools of 2025 will be shown here.</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button id="scroll-prev" class="p-2 rounded-full bg-[color:var(--input-bg)] hover:bg-purple-500 hover:text-white transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                                </button>
+                                <button id="scroll-next" class="p-2 rounded-full bg-[color:var(--input-bg)] hover:bg-purple-500 hover:text-white transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="featured-carousel">${carouselHTML}</div>
+                    `;
+
+                    const carousel = container.querySelector('.featured-carousel');
+                    container.querySelectorAll('.featured-card').forEach(card => card.addEventListener('click', (e) => openToolModal(JSON.parse(e.currentTarget.dataset.tool))));
+                    
+                    const scrollAmount = carousel.querySelector('.featured-card').offsetWidth;
+                    getEl('scroll-prev').addEventListener('click', () => carousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' }));
+                    getEl('scroll-next').addEventListener('click', () => carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' }));
+
+                }
+            }
+            
+            function renderWhatsNew() {
+                const newTools = allTools.filter(t => t.badges && t.badges.includes('New')).slice(0, 4);
+                const container = getEl('whats-new-section');
+                if (newTools.length > 0) {
+                    const toolsHTML = newTools.map(tool => `
+                        <div class="p-4 rounded-lg bg-[color:var(--card-bg)] border border-[color:var(--card-border)] cursor-pointer hover:border-purple-400 transition-all hover:shadow-lg" data-tool='${JSON.stringify(tool)}'>
+                            <div class="flex items-center gap-3">
+                                ${getLogoHTML(tool, "w-8 h-8")}
+                                <div class="min-w-0">
+                                    <p class="font-semibold truncate">${tool.name}</p>
+                                    <p class="text-xs text-[color:var(--text-secondary)]">${tool.category}</p>
+                                </div>
+                            </div>
+                        </div>`).join('');
+                    container.innerHTML = `<h2 class="text-2xl font-bold text-center mb-4">What's New?</h2><div class="grid grid-cols-2 md:grid-cols-4 gap-4">${toolsHTML}</div>`;
+                    container.querySelectorAll('[data-tool]').forEach(el => el.addEventListener('click', e => openToolModal(JSON.parse(e.currentTarget.dataset.tool))));
+                }
+            }
+
+            function renderRecentlyViewed() {
+                const container = getEl('recently-viewed');
+                if (recentlyViewed.length === 0) { container.innerHTML = ''; return; }
+                const toolsHTML = recentlyViewed.map(toolName => {
+                    const fullTool = allTools.find(t => t.name === toolName);
+                    if (!fullTool) return '';
+                    return `<div class="p-3 rounded-lg bg-[color:var(--card-bg)] border border-[color:var(--card-border)] cursor-pointer hover:border-purple-400" data-tool='${JSON.stringify(fullTool)}'>
+                                <div class="flex items-center gap-2">
+                                    ${getLogoHTML(fullTool)}
+                                    <div class="min-w-0">
+                                        <p class="font-semibold truncate">${fullTool.name}</p>
+                                        <p class="text-xs text-[color:var(--text-secondary)]">${fullTool.category}</p>
+                                    </div>
+                                </div>
+                            </div>`;
+                }).join('');
+                container.innerHTML = `<h2 class="text-xl font-bold text-center mb-4">Recently Viewed</h2><div class="grid grid-cols-2 md:grid-cols-4 gap-4">${toolsHTML}</div>`;
+                container.querySelectorAll('[data-tool]').forEach(el => el.addEventListener('click', e => openToolModal(JSON.parse(e.currentTarget.dataset.tool))));
+            }
+            
+            function addToRecentlyViewed(tool) {
+                recentlyViewed = recentlyViewed.filter(name => name !== tool.name);
+                recentlyViewed.unshift(tool.name);
+                if (recentlyViewed.length > 4) recentlyViewed.pop();
+                localStorage.setItem('recentlyViewedTools', JSON.stringify(recentlyViewed));
+                renderRecentlyViewed();
+            }
+            
+            function setupCommandPalette() {
+                const commands = [
+                    { name: 'Toggle Theme', action: () => themeToggle.click(), shortcut: 'T' },
+                    { name: 'Discover Random Tool', action: () => randomToolBtn.click(), shortcut: 'R' },
+                    { name: 'Show All Categories', action: () => categoryFiltersContainer.querySelector('[data-category="all"]').click() },
+                    { name: 'Show Favorites', action: () => categoryFiltersContainer.querySelector('[data-category="favorites"]').click() },
+                    ...toolData.map(cat => ({ name: `Filter: ${cat.category}`, action: () => categoryFiltersContainer.querySelector(`[data-category="${cat.category.toLowerCase()}"]`).click() })),
+                ];
+
+                let activeItemIndex = -1;
+
+                const renderCommands = (filteredCommands) => {
+                    commandPaletteList.innerHTML = filteredCommands.map((cmd, index) => `
+                        <li class="command-item ${index === activeItemIndex ? 'active' : ''}" data-index="${index}">
+                            <span>${cmd.name}</span>
+                            ${cmd.shortcut ? `<span class="kbd-shortcut">${cmd.shortcut}</span>` : ''}
+                        </li>
+                    `).join('');
+                };
+                
+                const openPalette = () => {
+                    commandPaletteInput.value = '';
+                    renderCommands(commands);
+                    commandPaletteModal.classList.remove('hidden');
+                    commandPaletteInput.focus();
+                    activeItemIndex = -1;
+                };
+
+                const closePalette = () => commandPaletteModal.classList.add('hidden');
+                
+                const executeCommand = (index) => {
+                    const query = commandPaletteInput.value.toLowerCase();
+                    const filtered = [...commands, ...allTools].filter(item => item.name.toLowerCase().includes(query));
+                    const command = filtered[index];
+
+                    if (command) {
+                        if (command.action) command.action();
+                        else openToolModal(command);
+                        closePalette();
+                    }
+                };
+                
+                commandPaletteInput.addEventListener('input', () => {
+                    const query = commandPaletteInput.value.toLowerCase();
+                    const filteredCommands = commands.filter(cmd => cmd.name.toLowerCase().includes(query));
+                    const filteredTools = allTools.filter(tool => tool.name.toLowerCase().includes(query));
+                    
+                    const combinedResults = [...filteredCommands, ...filteredTools].slice(0, 10);
+                    
+                    commandPaletteList.innerHTML = combinedResults.map((item, index) => {
+                         const isTool = !!item.category;
+                         return `<li class="command-item" data-index="${index}">
+                            <div class="flex items-center gap-3">
+                                ${isTool ? getLogoHTML(item, 'w-5 h-5') : ''}
+                                <span>${item.name}</span>
+                            </div>
+                            ${isTool ? `<span class="text-xs text-[color:var(--text-secondary)]">${item.category}</span>` : (item.shortcut ? `<span class="kbd-shortcut">${item.shortcut}</span>` : '')}
+                         </li>`
+                    }).join('');
+                    activeItemIndex = -1;
+                });
+                
+                commandPaletteList.addEventListener('click', e => {
+                    const item = e.target.closest('.command-item');
+                    if(item) executeCommand(parseInt(item.dataset.index));
+                });
+                
+                commandPaletteModal.addEventListener('keydown', e => {
+                    const items = commandPaletteList.querySelectorAll('.command-item');
+                    if (items.length === 0) return;
+                    
+                    if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        items[activeItemIndex]?.classList.remove('active');
+                        activeItemIndex = (activeItemIndex + 1) % items.length;
+                        items[activeItemIndex].classList.add('active');
+                        items[activeItemIndex].scrollIntoView({ block: 'nearest' });
+                    } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        items[activeItemIndex]?.classList.remove('active');
+                        activeItemIndex = (activeItemIndex - 1 + items.length) % items.length;
+                        items[activeItemIndex].classList.add('active');
+                        items[activeItemIndex].scrollIntoView({ block: 'nearest' });
+                    } else if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (activeItemIndex > -1) {
+                            executeCommand(activeItemIndex);
+                        } else {
+                           // If nothing is selected, execute first item
+                           executeCommand(0);
+                        }
+                    }
+                });
+
+                return { openPalette, closePalette };
+            }
+            
+            const { openPalette, closePalette } = setupCommandPalette();
+            
+            categoryFiltersContainer.addEventListener('click', e => {
+                if (e.target.tagName === 'BUTTON') {
+                    categoryFiltersContainer.querySelector('.active').classList.remove('active');
+                    e.target.classList.add('active');
+                    currentCategory = e.target.dataset.category;
+                    applyFilters();
+                }
+            });
+            tagFiltersContainer.addEventListener('click', e => {
+                if (e.target.tagName === 'BUTTON') {
+                    const tag = e.target.dataset.tag;
+                    e.target.classList.toggle('active');
+                    if (activeTags.includes(tag)) activeTags = activeTags.filter(t => t !== tag);
+                    else activeTags.push(tag);
+                    applyFilters();
+                }
+            });
+
+            searchInput.addEventListener('input', applyFilters);
+            sortSelect.addEventListener('change', applyFilters);
+
+            clearFiltersBtn.addEventListener('click', () => {
+                searchInput.value = ''; sortSelect.value = 'default'; currentCategory = 'all'; activeTags = [];
+                categoryFiltersContainer.querySelector('.active')?.classList.remove('active');
+                categoryFiltersContainer.querySelector('[data-category="all"]').classList.add('active');
+                tagFiltersContainer.querySelectorAll('.active').forEach(btn => btn.classList.remove('active'));
+                applyFilters();
+                showNotification("Filters cleared!");
+            });
+            
+            randomToolBtn.addEventListener('click', () => {
+                const randomTool = allTools[Math.floor(Math.random() * allTools.length)];
+                openToolModal(randomTool);
+            });
+
+            toolsGrid.addEventListener('click', (e) => {
+                const copyBtn = e.target.closest('.copy-btn');
+                const favBtn = e.target.closest('.favorite-btn');
+                const toolNameSpan = e.target.closest('.tool-name-span');
+
+                if (copyBtn) navigator.clipboard.writeText(copyBtn.dataset.toolName).then(() => showNotification(`Copied "${copyBtn.dataset.toolName}"!`));
+                
+                if (favBtn) {
+                    const toolName = favBtn.dataset.tool;
+                    favBtn.classList.toggle('favorited'); favBtn.classList.add('pop');
+                    setTimeout(() => favBtn.classList.remove('pop'), 300);
+                    const index = favorites.indexOf(toolName);
+                    if (index > -1) favorites.splice(index, 1); else favorites.push(toolName);
+                    localStorage.setItem('favoriteTools', JSON.stringify(favorites));
+                    if (currentCategory === 'favorites') applyFilters();
+                }
+
+                if (toolNameSpan) openToolModal(JSON.parse(toolNameSpan.dataset.tool));
+            });
+            
+            const openModal = modal => modal.classList.remove('hidden');
+            const closeModal = modal => modal.classList.add('hidden');
+            
+            document.addEventListener('keydown', (e) => {
+                if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                    e.preventDefault();
+                    openPalette();
+                    return;
+                }
+
+                if (document.activeElement.tagName === 'INPUT' && e.key !== 'Escape') return;
+
+                if (e.key === 'Escape') {
+                    closeModal(toolDetailModal);
+                    closeModal(suggestToolModal);
+                    closeModal(shortcutsModal);
+                    closePalette();
+                }
+                if (e.key === 's' || e.key === '/') {
+                    e.preventDefault();
+                    searchInput.focus();
+                }
+                if (e.key === 'r') { e.preventDefault(); randomToolBtn.click(); }
+                if (e.key === 't') { e.preventDefault(); themeToggle.click(); }
+            });
+
+            [suggestToolBtn, suggestToolBtnMobile, footerSuggestBtn].forEach(btn => btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal(suggestToolModal)
+            }));
+            shortcutsGuideBtn.addEventListener('click', () => openModal(shortcutsModal));
+            
+            document.querySelectorAll('.modal-overlay').forEach(overlay => overlay.addEventListener('click', e => { if (e.target === overlay) { closeModal(e.currentTarget); } if(e.target.classList.contains('close-modal')) { closeModal(e.currentTarget) } }));
+            
+            suggestForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                suggestForm.reset(); closeModal(suggestToolModal);
+                showNotification('Thank you for your suggestion!');
+            });
+
+            getEl('modal-share-btn').addEventListener('click', async (e) => {
+                const toolName = e.currentTarget.dataset.toolName;
+                const shareData = { title: `Check out this AI Tool: ${toolName}`, text: `I found ${toolName} on the AI Tools Directory!`, url: `${window.location.href.split('#')[0]}#${encodeURIComponent(toolName)}` };
+                try {
+                    if (navigator.share) await navigator.share(shareData); else throw new Error('Share API not supported');
+                } catch (err) { navigator.clipboard.writeText(shareData.url).then(() => showNotification('Share link copied to clipboard!')); }
+            });
+
+            window.onscroll = () => backToTopBtn.style.display = (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) ? "block" : "none";
+            backToTopBtn.addEventListener('click', () => {
+                if (lenis) lenis.scrollTo(0);
+                else window.scrollTo({top: 0});
+            });
+
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+            document.documentElement.classList.toggle('dark', isDark);
+            themeToggle.checked = isDark;
+            themeToggle.addEventListener('change', () => { 
+                document.documentElement.classList.toggle('dark', themeToggle.checked);
+                localStorage.setItem('theme', themeToggle.checked ? 'dark' : 'light');
+            });
+
+            exportBtn.addEventListener('click', () => {
+                const dataStr = JSON.stringify(favorites, null, 2); const dataBlob = new Blob([dataStr], {type: "application/json"});
+                const url = URL.createObjectURL(dataBlob); const link = document.createElement('a');
+                link.download = 'ai-tools-favorites.json'; link.href = url; link.click();
+                URL.revokeObjectURL(url); showNotification('Favorites exported!');
+            });
+
+            importBtn.addEventListener('click', () => importFileInput.click());
+            importFileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0]; if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const importedFavorites = JSON.parse(event.target.result);
+                        if (Array.isArray(importedFavorites) && importedFavorites.every(item => typeof item === 'string')) {
+                            favorites = [...new Set([...favorites, ...importedFavorites])];
+                            localStorage.setItem('favoriteTools', JSON.stringify(favorites));
+                            applyFilters(); showNotification('Favorites imported successfully!');
+                        } else { throw new Error('Invalid file format'); }
+                    } catch (err) { showNotification('Error importing file. Invalid format.', true); }
+                };
+                reader.readAsText(file); e.target.value = '';
+            });
+
+            const initApp = () => {
+                getEl('app-loader').classList.add('hidden'); getEl('app-container').classList.remove('hidden');
+                createCategoryAndTagButtons(); 
+                renderToolOfTheDay(); 
+                renderFeaturedTools();
+                renderWhatsNew();
+                renderRecentlyViewed(); 
+                applyFilters();
+                const toolNameFromHash = decodeURIComponent(window.location.hash.substring(1));
+                if (toolNameFromHash) {
+                    const toolToOpen = allTools.find(t => t.name.toLowerCase() === toolNameFromHash.toLowerCase());
+                    if (toolToOpen) setTimeout(() => openToolModal(toolToOpen), 500);
+                }
+            };
+            renderSkeletonLoader(); setTimeout(initApp, 500);
+        });
+    </script>
+</body>
+</html>
