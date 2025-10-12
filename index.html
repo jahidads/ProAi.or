@@ -1,18 +1,9 @@
 <!DOCTYPE html>
-<html lang="bn" class="dark"> <!-- ডিফল্ট হিসেবে ডার্ক মোড সেট করা হলো -->
+<html lang="bn" class="dark"> <!-- Default to dark mode -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Tools Directory 2025</title>
-    <meta name="description" content="Discover the future of technology with the most comprehensive directory of AI tools for 2025. Curated for professionals, creators, and enthusiasts.">
-    <meta name="keywords" content="AI tools, artificial intelligence, machine learning, AI directory, tech tools 2025, AI software, productivity tools, AI applications, best AI tools, AI resources">
-    <meta name="author" content="Jahid Hasan">
-    <link rel="icon" href="https://img.icons8.com/?size=80&id=lGLYb0uDZkD4&format=png" type="image/x-icon">
-    <meta name="theme-color" content="#7C4DFF">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="AI Tools Directory 2025">
-    <meta name="twitter:description" content="Discover the future of technology with the most comprehensive directory of AI tools for 2025. Curated for professionals, creators, and enthusiasts.">
-    <meta name="twitter:image" content="https://img.icons8.com/?size=80&id=lGLYb0uDZkD4&format=png">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts (Inter) -->
@@ -35,7 +26,6 @@
             --glow-color: rgba(124, 58, 237, 0.5);
             --modal-bg: rgba(255, 255, 255, 0.7);
         }
-
         html.dark {
             --bg-color: #0c0c14;
             --text-primary: #f0f0f0;
@@ -49,7 +39,6 @@
             --glow-color: rgba(167, 139, 250, 0.4);
             --modal-bg: rgba(22, 22, 34, 0.7);
         }
-
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-color);
@@ -57,7 +46,6 @@
             transition: background-color 0.3s ease, color 0.3s ease;
             overflow-x: hidden;
         }
-
         body::before {
             content: '';
             position: fixed;
@@ -73,7 +61,6 @@
             animation: aurora 25s infinite alternate linear;
             pointer-events: none;
         }
-
         @keyframes aurora {
             0% { transform: rotate(0deg) scale(1.2); }
             50% { transform: rotate(180deg) scale(1.5); }
@@ -106,11 +93,8 @@
             -webkit-mask:
                 linear-gradient(#fff 0 0) content-box, 
                 linear-gradient(#fff 0 0);
-            mask:
-                linear-gradient(#fff 0 0) content-box, 
-                linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
-            mask-composite: xor;
+            mask-composite: exclude;
             opacity: 0;
             transition: opacity 0.3s;
             animation: rotate 5s linear infinite;
@@ -121,8 +105,6 @@
         }
         @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
         @keyframes rotate { to { --angle: 360deg; } }
-
-
         .tool-card.visible {
             opacity: 1;
             animation: fadeInUp 0.5s ease-out forwards;
@@ -130,14 +112,12 @@
         .tool-card:hover { 
             transform: translateY(-5px); 
         }
-
-        #filter-container, .modal-content {
+        #filter-container {
             background-color: var(--modal-bg);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
         }
-
-        /* ক্যাটাগরি ট্যাগ */
+        /* Category Tags */
         .tag-3d { background-color: #66BB6A; color: white; }
         .tag-ai-agent { background-color: #FFEB3B; color: #1A1A2E; }
         .tag-ai-detector { background-color: #EF5350; color: white; }
@@ -170,7 +150,6 @@
         .tag-websites { background-color: #8BC34A; color: white; }
         .tag-writing { background-color: #673AB7; color: white; }
         .tag-x { background-color: #607D8B; color: white; }
-
         .filter-btn { 
             transition: all 0.2s ease-in-out; 
             background-color: var(--input-bg); 
@@ -187,7 +166,6 @@
         .tag-filter-btn { transition: all 0.2s ease-in-out; background-color: var(--input-bg); border: 1px solid transparent; }
         .tag-filter-btn:hover { border-color: #7C4DFF; }
         .tag-filter-btn.active { background-color: #a78bfa; color: #1A1A2E; border-color: #a78bfa; }
-
         #backToTopBtn { display: none; position: fixed; bottom: 20px; right: 20px; z-index: 100; background-color: #7C4DFF; color: white; border: none; outline: none; cursor: pointer; padding: 12px; border-radius: 50%; transition: background-color 0.3s, transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
         #backToTopBtn:hover { background-color: #651FFF; transform: scale(1.1); }
         
@@ -198,21 +176,16 @@
         .slider:before { background-color: #fff; bottom: 2px; content: ""; height: 20px; left: 2px; position: absolute; transition: .4s; width: 20px; }
         input:checked + .slider { background-color: #7C4DFF; } input:checked + .slider:before { transform: translateX(24px); }
         .slider.round { border-radius: 34px; } .slider.round:before { border-radius: 50%; }
-
         .favorite-btn.favorited .star-icon-fav { color: #FFC107; fill: #FFC107; }
         .favorite-btn.pop { animation: pop 0.3s ease-out; }
-
         .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 50; animation: fadeIn 0.3s ease; }
         
         #notification-toast { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background-color: #2ecc71; color: white; padding: 12px 24px; border-radius: 8px; z-index: 101; transition: bottom 0.5s ease-in-out; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
         #notification-toast.error { background-color: #e74c3c; }
-
         .badge { font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; font-weight: 600; margin-left: 8px; }
         .badge-new { background-color: #10B981; color: white; }
         .badge-popular { background-color: #F59E0B; color: white; }
-
         .tool-item:focus { outline: 2px solid #7C4DFF; outline-offset: 2px; border-radius: 4px; }
-
         .footer-btn { 
             background-color: transparent; 
             border: 1px solid var(--card-border); 
@@ -226,13 +199,11 @@
             color: var(--text-primary); 
             border-color: var(--text-primary);
         }
-
         .star-rating .star { color: #d1d5db; }
         html.dark .star-rating .star { color: #4b5563; }
         .star-rating .star.filled { color: #f59e0b; }
         
         .logo-fallback { display: flex; align-items: center; justify-content: center; border-radius: 0.25rem; background-color: var(--input-bg); color: var(--text-secondary); font-weight: bold; font-size: 0.75rem; line-height: 1rem; }
-
         /* Featured Tools Carousel */
         .featured-carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1rem; padding-bottom: 1rem; scrollbar-width: none; }
         .featured-carousel::-webkit-scrollbar { display: none; } 
@@ -240,7 +211,6 @@
         .featured-card:hover { transform: translateY(-5px); box-shadow: 0 0 15px var(--glow-color); }
         @media (min-width: 640px) { .featured-card { flex-basis: 45%; max-width: 45%; } }
         @media (min-width: 1024px) { .featured-card { flex-basis: 30%; max-width: 30%; } }
-
         /* Command Palette */
         #command-palette { background-color: var(--modal-bg); backdrop-filter: blur(12px); width: 100%; max-width: 600px; border-radius: 0.75rem; overflow: hidden; border: 1px solid var(--card-border); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
         #command-palette-input { background-color: transparent; border: none; outline: none; width: 100%; padding: 1rem; font-size: 1.125rem; color: var(--text-primary); border-bottom: 1px solid var(--card-border); }
@@ -256,17 +226,15 @@
             font-weight: 600;
             margin-left: 8px;
         }
-
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background-color: #4a4a6a; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background-color: #7C4DFF; }
-
     </style>
 </head>
 <body class="transition-colors duration-300">
-
+    <!-- APP LOADER SKELETON -->
     <div id="app-loader">
          <div class="container mx-auto px-4 py-8 md:py-12 animate-pulse">
             <div class="flex justify-between items-center mb-16"><div class="h-10 w-32 rounded bg-[color:var(--skeleton-bg)]"></div><div class="h-16 w-1/2 rounded bg-[color:var(--skeleton-bg)]"></div><div class="h-8 w-24 rounded bg-[color:var(--skeleton-bg)]"></div></div>
@@ -275,35 +243,40 @@
         </div>
     </div>
 
+    <!-- MAIN APP CONTAINER -->
     <div id="app-container" class="hidden">
         <div class="container mx-auto px-4 py-8 md:py-12">
-            <div class="flex justify-between items-start md:items-center mb-10 md:mb-16">
-                <button id="suggest-tool-btn" class="hidden md:inline-block bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg transition-all hover:shadow-lg hover:shadow-purple-500/50">Suggest a Tool</button>
-                <header class="text-center flex-1 mx-4">
+            <!-- HEADER -->
+            <div class="flex flex-col md:flex-row justify-between items-center mb-10 md:mb-16">
+                <div class="hidden md:flex w-1/4">
+                    <button id="suggest-tool-btn" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg transition-all hover:shadow-lg hover:shadow-purple-500/50">Suggest a Tool</button>
+                </div>
+                <header class="text-center flex-1 w-full md:w-1/2">
                     <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">
                         <span class="text-transparent bg-clip-text bg-gradient-to-r" style="--tw-gradient-from: var(--header-gradient-from); --tw-gradient-to: var(--header-gradient-to);">AI Tools Directory</span>
                         <span class="block text-[color:var(--text-secondary)] mt-2 text-lg">Find the best tools for 2025</span>
                     </h1>
                 </header>
-                <div class="theme-switch-wrapper"><span class="text-sm text-[color:var(--text-secondary)] hidden md:inline">Theme</span><label class="theme-switch" for="checkbox"><input type="checkbox" id="checkbox" /><div class="slider round"></div></label></div>
+                <div class="hidden md:flex justify-end w-1/4">
+                     <div class="theme-switch-wrapper"><span class="text-sm text-[color:var(--text-secondary)] hidden lg:inline">Theme</span><label class="theme-switch" for="checkbox"><input type="checkbox" id="checkbox" /><div class="slider round"></div></label></div>
+                </div>
+                <!-- Mobile Header actions -->
+                <div class="md:hidden flex justify-between items-center w-full mt-6">
+                    <button id="suggest-tool-btn-mobile" class="flex-1 bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-lg transition-colors">Suggest a Tool</button>
+                     <div class="theme-switch-wrapper ml-4"><label class="theme-switch" for="checkbox_mobile"><input type="checkbox" id="checkbox_mobile" /><div class="slider round"></div></label></div>
+                </div>
             </div>
-            <button id="suggest-tool-btn-mobile" class="md:hidden w-full mb-6 bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-lg transition-colors">Suggest a Tool</button>
 
-            <!-- Tool of the Day -->
+            <!-- DYNAMIC CONTENT SECTIONS -->
             <section id="tool-of-the-day" class="mb-12"></section>
-
-            <!-- Featured Tools -->
             <section id="featured-tools-section" class="mb-12"></section>
-            
-            <!-- What's New -->
             <section id="whats-new-section" class="mb-12"></section>
-
-            <!-- Recently Viewed -->
             <section id="recently-viewed" class="mb-12"></section>
     
+            <!-- FILTER AND SEARCH CONTAINER -->
             <div id="filter-container" class="mb-8 md:mb-10 p-4 rounded-lg border border-[color:var(--card-border)]">
                 <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-4">
-                     <input type="text" id="searchInput" placeholder="একটি টুল খুঁজুন... (Press 'S' or Cmd+K)" class="w-full md:w-1/3 px-4 py-2 rounded-lg bg-[color:var(--input-bg)] border border-[color:var(--card-border)] focus:outline-none focus:ring-2 focus:ring-purple-500 text-[color:var(--text-primary)] transition-all duration-300">
+                     <input type="text" id="searchInput" placeholder="Search for a tool... (Press 'S' or Cmd+K)" class="w-full md:flex-1 px-4 py-2 rounded-lg bg-[color:var(--input-bg)] border border-[color:var(--card-border)] focus:outline-none focus:ring-2 focus:ring-purple-500 text-[color:var(--text-primary)] transition-all duration-300">
                      <div class="flex items-center gap-2 w-full md:w-auto">
                         <button id="random-tool-btn" title="Discover a Random Tool (R)" class="p-2 rounded-lg bg-[color:var(--input-bg)] border border-[color:var(--card-border)] text-[color:var(--text-primary)] hover:bg-purple-500 hover:text-white transition-colors">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -324,20 +297,19 @@
                 <div id="tagFilters" class="flex flex-wrap justify-center gap-2 md:gap-3"></div>
             </div>
     
+            <!-- MAIN TOOLS GRID -->
             <div id="tool-count-container" class="text-center mb-8 text-[color:var(--text-secondary)] font-medium"></div>
             <main id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8"></main>
+            <div id="no-results" class="hidden text-center py-16"><h3 class="text-2xl font-bold text-[color:var(--text-primary)]">No Results Found</h3><p class="text-[color:var(--text-secondary)] mt-2">Try searching for a different keyword.</p></div>
             
-            <div id="no-results" class="hidden text-center py-16"><h3 class="text-2xl font-bold text-[color:var(--text-primary)]">কোনো ফলাফল পাওয়া যায়নি</h3><p class="text-[color:var(--text-secondary)] mt-2">অন্য কোনো কীওয়ার্ড দিয়ে চেষ্টা করুন।</p></div>
-            
+            <!-- FOOTER -->
             <footer class="bg-[color:var(--input-bg)]/50 text-[color:var(--text-secondary)] mt-20 border-t border-[color:var(--card-border)] rounded-t-2xl">
                 <div class="container mx-auto px-4 py-12">
                     <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center md:text-left">
-                        <!-- Column 1: Brand Info -->
                         <div class="md:col-span-2">
                             <h3 class="text-2xl font-bold text-[color:var(--text-primary)] mb-2">AI Tools Directory</h3>
                             <p class="max-w-md mx-auto md:mx-0">Discover the future of technology with the most comprehensive directory of AI tools for 2025. Curated for professionals, creators, and enthusiasts.</p>
                         </div>
-                        <!-- Column 2: Quick Links -->
                         <div>
                             <h4 class="font-semibold text-[color:var(--text-primary)] mb-3">Quick Links</h4>
                             <ul class="space-y-2">
@@ -346,7 +318,6 @@
                                 <li><a href="#" id="footer-suggest-btn" class="hover:text-purple-400 transition-colors">Suggest a Tool</a></li>
                             </ul>
                         </div>
-                        <!-- Column 3: Actions -->
                         <div>
                              <h4 class="font-semibold text-[color:var(--text-primary)] mb-3">Actions</h4>
                              <div class="flex flex-col items-center md:items-start gap-2">
@@ -358,17 +329,10 @@
                         </div>
                     </div>
                     <div class="mt-12 border-t border-[color:var(--card-border)] pt-8 flex flex-col sm:flex-row justify-between items-center">
-                        <p class="text-sm">&copy; ২০২৫ - সর্বস্বত্ব সংরক্ষিত।</p>
+                        <p class="text-sm">&copy; 2025 AI Tools Directory. All rights reserved.</p>
                         <div class="flex space-x-4 mt-4 sm:mt-0">
-                            <a href="https://github.com/jahidads" class="hover:text-purple-400 transition-colors" title="GitHub">
-                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd" /></svg>
-                            </a>
-                            <a href="https://www.facebook.com/jahidads1" class="hover:text-purple-400 transition-colors" title="Facebook">
-                                <img class="w-6 h-6" src="https://img.icons8.com/?size=50&id=118468&format=png" alt="Facebook Logo"></img>
-                            </a>
-                            <a href="https://bd.linkedin.com/in/jahidads" class="hover:text-purple-400 transition-colors" title="LinkedIn">
-                                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.29 20h2.92V11.53H8.29V20zM9.75 9.94a1.47 1.47 0 1 0 0-2.94 1.47 1.47 0 0 0 0 2.94zM12.67 20h2.92v-4.76c0-1.29.92-1.89 1.62-1.89.69 0 1.4.53 1.4 1.85V20h2.91v-5.24c0-2.9-1.63-4.26-3.8-4.26-1.74 0-2.63 1-3.13 1.76h-.05V11.53h-2.92V20z" clip-rule="evenodd" /></svg>
-                            </a>
+                            <a href="https://github.com/jahidads" class="hover:text-purple-400 transition-colors" title="GitHub"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd" /></svg></a>
+                            <a href="https://www.x.com/@jh6463" class="hover:text-purple-400 transition-colors" title="Twitter/X"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
                         </div>
                     </div>
                 </div>
@@ -376,15 +340,14 @@
         </div>
     </div>
     
-    <div id="tool-detail-modal" class="modal-overlay hidden"><div class="modal-content"><button class="absolute top-4 right-4 text-2xl font-bold close-modal">&times;</button><h2 id="modal-tool-name" class="text-2xl font-bold mb-2"></h2><div id="modal-tool-rating" class="star-rating mb-4"></div><p id="modal-tool-desc" class="text-[color:var(--text-secondary)] mb-6"></p><div class="flex gap-2"><a id="modal-tool-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center inline-block bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">Visit Tool</a><button id="modal-share-btn" class="p-2 bg-gray-200 dark:bg-gray-700 rounded-lg"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M15 8a3 3 0 10-2.977-2.63l-4.94 2.47a3 3 0 100 4.319l4.94 2.47a3 3 0 10.895-1.789l-4.94-2.47a3.027 3.027 0 000-.74l4.94-2.47C13.456 7.68 14.19 8 15 8z"></path></svg></button></div><div id="modal-recommendations" class="mt-6 border-t border-[color:var(--card-border)] pt-4"></div></div></div>
-    <div id="suggest-tool-modal" class="modal-overlay hidden"><div class="modal-content"><button class="absolute top-4 right-4 text-2xl font-bold close-modal">&times;</button><h2 class="text-2xl font-bold mb-4">Suggest a New Tool</h2><form id="suggest-form"><div class="mb-4"><label for="new-tool-name" class="block mb-2">Tool Name</label><input type="text" id="new-tool-name" required class="w-full p-2 rounded bg-[color:var(--input-bg)] border border-[color:var(--card-border)]"></div><div class="mb-4"><label for="new-tool-category" class="block mb-2">Category</label><input type="text" id="new-tool-category" required class="w-full p-2 rounded bg-[color:var(--input-bg)] border border-[color:var(--card-border)]"></div><button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">Submit Suggestion</button></form></div></div>
-    <div id="shortcuts-modal" class="modal-overlay hidden"><div class="modal-content"><button class="absolute top-4 right-4 text-2xl font-bold close-modal">&times;</button><h2 class="text-2xl font-bold mb-4">Keyboard Shortcuts</h2><ul class="space-y-2 text-[color:var(--text-secondary)]"><li class="flex items-center">Open Command Palette<span class="kbd-shortcut">⌘K</span> or <span class="kbd-shortcut">Ctrl+K</span></li><li class="flex items-center">Focus Search Bar <span class="kbd-shortcut">S</span> or <span class="kbd-shortcut">/</span></li><li class="flex items-center">Discover Random Tool <span class="kbd-shortcut">R</span></li><li class="flex items-center">Toggle Theme <span class="kbd-shortcut">T</span></li><li class="flex items-center">Close Modal/Popup <span class="kbd-shortcut">Esc</span></li></ul></div></div>
+    <!-- MODALS AND OVERLAYS -->
+    <div id="tool-detail-modal" class="modal-overlay hidden"><div class="bg-[color:var(--modal-bg)] backdrop-blur-xl w-11/12 max-w-2xl rounded-2xl p-6 md:p-8 border border-[color:var(--card-border)] relative shadow-2xl"><button class="absolute top-4 right-4 text-2xl font-bold close-modal text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)]">&times;</button><h2 id="modal-tool-name" class="text-2xl font-bold mb-2"></h2><div id="modal-tool-rating" class="star-rating mb-4"></div><p id="modal-tool-desc" class="text-[color:var(--text-secondary)] mb-6"></p><div class="flex gap-2"><a id="modal-tool-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center inline-block bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">Visit Tool</a><button id="modal-share-btn" class="p-2 bg-gray-200 dark:bg-gray-700 rounded-lg"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M15 8a3 3 0 10-2.977-2.63l-4.94 2.47a3 3 0 100 4.319l4.94 2.47a3 3 0 10.895-1.789l-4.94-2.47a3.027 3.027 0 000-.74l4.94-2.47C13.456 7.68 14.19 8 15 8z"></path></svg></button></div><div id="modal-recommendations" class="mt-6 border-t border-[color:var(--card-border)] pt-4"></div></div></div>
+    <div id="suggest-tool-modal" class="modal-overlay hidden"><div class="bg-[color:var(--modal-bg)] backdrop-blur-xl w-11/12 max-w-md rounded-2xl p-6 md:p-8 border border-[color:var(--card-border)] relative shadow-2xl"><button class="absolute top-4 right-4 text-2xl font-bold close-modal text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)]">&times;</button><h2 class="text-2xl font-bold mb-4">Suggest a New Tool</h2><form id="suggest-form"><div class="mb-4"><label for="new-tool-name" class="block mb-2">Tool Name</label><input type="text" id="new-tool-name" required class="w-full p-2 rounded bg-[color:var(--input-bg)] border border-[color:var(--card-border)]"></div><div class="mb-4"><label for="new-tool-category" class="block mb-2">Category</label><input type="text" id="new-tool-category" required class="w-full p-2 rounded bg-[color:var(--input-bg)] border border-[color:var(--card-border)]"></div><button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">Submit Suggestion</button></form></div></div>
+    <div id="shortcuts-modal" class="modal-overlay hidden"><div class="bg-[color:var(--modal-bg)] backdrop-blur-xl w-11/12 max-w-md rounded-2xl p-6 md:p-8 border border-[color:var(--card-border)] relative shadow-2xl"><button class="absolute top-4 right-4 text-2xl font-bold close-modal text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)]">&times;</button><h2 class="text-2xl font-bold mb-4">Keyboard Shortcuts</h2><ul class="space-y-2 text-[color:var(--text-secondary)]"><li class="flex items-center justify-between"><span>Open Command Palette</span><div><span class="kbd-shortcut">⌘K</span> or <span class="kbd-shortcut">Ctrl+K</span></div></li><li class="flex items-center justify-between"><span>Focus Search Bar</span><div><span class="kbd-shortcut">S</span> or <span class="kbd-shortcut">/</span></div></li><li class="flex items-center justify-between"><span>Discover Random Tool</span><span class="kbd-shortcut">R</span></li><li class="flex items-center justify-between"><span>Toggle Theme</span><span class="kbd-shortcut">T</span></li><li class="flex items-center justify-between"><span>Close Modal/Popup</span><span class="kbd-shortcut">Esc</span></li></ul></div></div>
     <div id="command-palette-modal" class="modal-overlay hidden"><div id="command-palette"><input id="command-palette-input" placeholder="Type a command or search..."><ul id="command-palette-list" class="max-h-80 overflow-y-auto"></ul></div></div>
-
-
-    <button id="backToTopBtn" title="উপরে যান"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" /></svg></button>
+    
+    <button id="backToTopBtn" title="Go to top"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" /></svg></button>
     <div id="notification-toast"></div>
-
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // Initialize Lenis for smooth scrolling
@@ -404,6 +367,7 @@
             const noResultsContainer = getEl('no-results');
             const backToTopBtn = getEl('backToTopBtn');
             const themeToggle = getEl('checkbox');
+            const themeToggleMobile = getEl('checkbox_mobile');
             const sortSelect = getEl('sort-select');
             const clearFiltersBtn = getEl('clear-filters-btn');
             const randomToolBtn = getEl('random-tool-btn');
@@ -414,7 +378,6 @@
             const commandPaletteModal = getEl('command-palette-modal');
             const commandPaletteInput = getEl('command-palette-input');
             const commandPaletteList = getEl('command-palette-list');
-
             const suggestToolBtn = getEl('suggest-tool-btn');
             const suggestToolBtnMobile = getEl('suggest-tool-btn-mobile');
             const shortcutsGuideBtn = getEl('shortcuts-guide-btn');
@@ -424,7 +387,6 @@
             const exportBtn = getEl('export-favorites-btn');
             const importBtn = getEl('import-favorites-btn');
             const importFileInput = getEl('import-file-input');
-
             const toolData = [
                 { category: '3D', tagClass: 'tag-3d', tools: [{name: 'Luma AI', logoDomain: 'lumalabs.ai', desc: 'Generate cinematic 3D videos and models from text.', badges: ['New'], rating: 4.8, tags: ['freemium']}, {name: 'Spline', logoDomain: 'spline.design', desc: 'A collaborative 3D design tool for the web.', rating: 4.7, tags: ['freemium']}, {name: 'Meshy', logoDomain: 'meshy.ai', desc: '3D generative AI for creating assets from text and images.', rating: 4.5, tags: ['freemium']}, {name: 'Masterpiece Studio', logoDomain: 'masterpiecestudio.com', desc: 'A complete suite of AI tools for 3D creation.', rating: 4.6, tags: ['paid']}] },
                 { category: 'AI AGENT', tagClass: 'tag-ai-agent', tools: [{name: 'Devin', logoDomain: 'cognition.ai', desc: 'The first AI software engineer, capable of complex tasks.', badges: ['Popular', 'New'], rating: 4.9, tags: ['coding', 'ai agent']}, {name: 'Fellou', logoDomain: 'fellou.com', desc: 'Deploy autonomous AI agents.', rating: 4.3}, {name: 'Abacus', logoDomain: 'abacus.ai', desc: 'Deploy autonomous AI agents.', rating: 4.2}, {name: 'Kortix', logoDomain: 'kortix.com', desc: 'Deploy autonomous AI agents.', rating: 4.1}, {name: 'Manus', logoDomain: 'manus.ai', desc: 'Deploy autonomous AI agents.', rating: 4.0}] },
@@ -459,13 +421,11 @@
                 { category: 'WRITING', tagClass: 'tag-writing', tools: [{name: 'Jasper', logoDomain: 'jasper.ai', desc: 'The best AI copywriter and content generator for teams.', badges: ['Popular'], rating: 4.9, tags: ['paid']}, {name: 'Grammarly', logoDomain: 'grammarly.com', desc: 'Your AI writing assistant for clear, effective communication.', badges: ['Popular'], rating: 4.9, tags: ['freemium']}, {name: 'QuillBot', logoDomain: 'quillbot.com', desc: 'AI-powered paraphrasing tool that rewrites sentences, paragraphs, or articles.', rating: 4.7, tags: ['freemium']}, {name: 'DeepL Write', logoDomain: 'deepl.com', desc: 'AI writing assistant to improve your text\'s style and tone.', rating: 4.8, tags: ['writing', 'freemium']}, {name: 'Wordtune', logoDomain: 'wordtune.com', desc: 'Your personal writing assistant and editor.', rating: 4.6, tags: ['freemium']}, {name: 'Lex', logoDomain: 'lex.page', desc: 'A modern, AI-powered word processor for writers.', rating: 4.5, tags: ['free']}, {name: 'Rytr', logoDomain: 'rytr.me'}, {name: 'CopyAI', logoDomain: 'copy.ai'}, {name: 'Sudowrite', logoDomain: 'sudowrite.com'}, {name: 'Writesonic', logoDomain: 'writesonic.com'}].map((tool, i) => ({...tool, desc: tool.desc || `Enhance your writing with AI assistants like ${tool.name} for any content.`, rating: tool.rating || (4.6 + i * 0.05), tags: tool.tags || ['freemium']})) },
                 { category: 'X', tagClass: 'tag-x', tools: [{name: 'Typefully', logoDomain: 'typefully.com'}, {name: 'Hypefury', logoDomain: 'hypefury.com'}, {name: 'Metricool', logoDomain: 'metricool.com'}, {name: 'Tribescaler', logoDomain: 'tribescaler.com'}].map((tool, i) => ({...tool, desc: `Grow your social media presence on X with AI tools like ${tool.name}.`, rating: 4.5 + i * 0.1, tags: ['freemium']})) }
             ];
-
             let currentCategory = 'all';
             let activeTags = [];
             let favorites = JSON.parse(localStorage.getItem('favoriteTools')) || [];
             let recentlyViewed = JSON.parse(localStorage.getItem('recentlyViewedTools')) || [];
             const allTools = toolData.flatMap(c => c.tools.map(t => ({...t, category: c.category, tagClass: c.tagClass })));
-
             const copyIcon = `<svg class="w-5 h-5 text-[color:var(--text-secondary)]/70 group-hover:text-[color:var(--text-primary)] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>`;
             const starIconFav = `<svg class="star-icon-fav w-5 h-5 text-gray-500 group-hover:text-yellow-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.196-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.783-.57-.38-1.81.588-1.81h4.914a1 1 0 00.95-.69l1.519-4.674z"></path></svg>`;
             
@@ -476,7 +436,6 @@
                 toast.style.bottom = '20px';
                 setTimeout(() => { toast.style.bottom = '-100px'; }, 3000);
             };
-
             const renderSkeletonLoader = () => {
                 getEl('skeleton-grid').innerHTML = Array(12).fill('').map(() => `
                     <div class="rounded-2xl p-6 bg-[color:var(--card-bg)] border border-[color:var(--card-border)]">
@@ -496,25 +455,20 @@
                 }
                 return `<div class="flex items-center star-rating">${starsHTML}<span class="text-xs text-[color:var(--text-secondary)] ml-1">${rating.toFixed(1)}</span></div>`;
             };
-
             const getLogoHTML = (tool, sizeClass = "w-5 h-5") => {
                 const logoUrl = `https://icon.horse/icon/${tool.logoDomain}`;
                 return `<div class="${sizeClass} flex-shrink-0 flex items-center justify-center">
                             <img src="${logoUrl}" alt="${tool.name} logo" class="w-full h-full object-contain rounded-sm" onerror="this.parentElement.innerHTML = '<div class=\\'${sizeClass} logo-fallback\\'>${tool.name.charAt(0)}</div>'">
                         </div>`;
             };
-
             function renderTools(dataToRender) {
                 toolsGrid.innerHTML = '';
                 let totalTools = dataToRender.reduce((sum, cat) => sum + cat.tools.length, 0);
-
                 noResultsContainer.classList.toggle('hidden', totalTools > 0);
                 toolsGrid.classList.toggle('hidden', totalTools === 0);
-
                 const observer = new IntersectionObserver((entries) => {
                     entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
                 }, { threshold: 0.1 });
-
                 dataToRender.forEach((item) => {
                     if (item.tools.length > 0) {
                         const card = document.createElement('div');
@@ -547,22 +501,18 @@
                 });
                 toolCountContainer.textContent = `Showing ${totalTools} of ${allTools.length} tools`;
             }
-
             function applyFilters() {
                 const searchTerm = searchInput.value.toLowerCase();
                 const sortValue = sortSelect.value;
                 let filteredData = JSON.parse(JSON.stringify(toolData));
-
                 if (currentCategory === 'favorites') {
                     filteredData = filteredData.map(c => ({...c, tools: c.tools.filter(t => favorites.includes(t.name))})).filter(c => c.tools.length > 0);
                 } else if (currentCategory !== 'all') {
                     filteredData = filteredData.filter(item => item.category.toLowerCase() === currentCategory);
                 }
-
                 if (activeTags.length > 0) {
                     filteredData = filteredData.map(c => ({...c, tools: c.tools.filter(t => t.tags && activeTags.every(tag => t.tags.includes(tag))) })).filter(c => c.tools.length > 0);
                 }
-
                 if (searchTerm) {
                     filteredData = filteredData.map(c => ({...c, tools: c.tools.filter(t => t.name.toLowerCase().includes(searchTerm))})).filter(c => c.tools.length > 0);
                 }
@@ -585,23 +535,19 @@
             function createCategoryAndTagButtons() {
                 const categories = ['All', 'Favorites', ...new Set(toolData.map(item => item.category))];
                 categoryFiltersContainer.innerHTML = categories.map(c => `<button class="filter-btn px-4 py-2 text-sm font-semibold rounded-lg ${c.toLowerCase() === 'all' ? 'active' : ''}" data-category="${c.toLowerCase()}">${c === 'All' ? 'All Categories' : c}</button>`).join('');
-
                 const allTags = [...new Set(allTools.flatMap(t => t.tags || []))];
                 tagFiltersContainer.innerHTML = allTags.map(tag => `<button class="tag-filter-btn px-3 py-1 text-xs font-semibold rounded-full capitalize" data-tag="${tag}">${tag}</button>`).join('');
             }
-
             function getRecommendations(currentTool) {
                 return allTools
                     .filter(tool => tool.name !== currentTool.name && tool.category === currentTool.category)
                     .sort((a, b) => b.rating - a.rating)
                     .slice(0, 3);
             }
-
             function openToolModal(tool) {
                 if (!tool || !tool.name) return;
                 const fullTool = allTools.find(t => t.name === tool.name);
                 if (!fullTool) return;
-
                 addToRecentlyViewed(fullTool);
                 getEl('modal-tool-name').innerHTML = `<div class="flex items-center gap-3">${getLogoHTML(fullTool, "w-8 h-8")}<span class="truncate">${fullTool.name}</span></div>`;
                 getEl('modal-tool-rating').innerHTML = renderStars(fullTool.rating);
@@ -631,10 +577,8 @@
                 } else {
                     recommendationsContainer.innerHTML = '';
                 }
-
                 toolDetailModal.classList.remove('hidden');
             }
-
             function renderToolOfTheDay() {
                 const randomIndex = Math.floor(Math.random() * allTools.length);
                 const tool = allTools[randomIndex];
@@ -657,7 +601,6 @@
             function renderFeaturedTools() {
                 const featuredTools = allTools.filter(t => t.badges && t.badges.includes('Popular')).slice(0, 6);
                 const container = getEl('featured-tools-section');
-
                 if (featuredTools.length > 0) {
                     const carouselHTML = featuredTools.map(tool => `
                         <div class="featured-card cursor-pointer" data-tool='${JSON.stringify(tool)}'>
@@ -690,14 +633,12 @@
                         </div>
                         <div class="featured-carousel">${carouselHTML}</div>
                     `;
-
                     const carousel = container.querySelector('.featured-carousel');
                     container.querySelectorAll('.featured-card').forEach(card => card.addEventListener('click', (e) => openToolModal(JSON.parse(e.currentTarget.dataset.tool))));
                     
                     const scrollAmount = carousel.querySelector('.featured-card').offsetWidth;
                     getEl('scroll-prev').addEventListener('click', () => carousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' }));
                     getEl('scroll-next').addEventListener('click', () => carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' }));
-
                 }
             }
             
@@ -719,7 +660,6 @@
                     container.querySelectorAll('[data-tool]').forEach(el => el.addEventListener('click', e => openToolModal(JSON.parse(e.currentTarget.dataset.tool))));
                 }
             }
-
             function renderRecentlyViewed() {
                 const container = getEl('recently-viewed');
                 if (recentlyViewed.length === 0) { container.innerHTML = ''; return; }
@@ -736,14 +676,14 @@
                                 </div>
                             </div>`;
                 }).join('');
-                container.innerHTML = `<h2 class="text-xl font-bold text-center mb-4">Recently Viewed</h2><div class="grid grid-cols-2 md:grid-cols-4 gap-4">${toolsHTML}</div>`;
+                container.innerHTML = `<h2 class="text-xl font-bold text-center mb-4">Recently Viewed</h2><div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">${toolsHTML}</div>`;
                 container.querySelectorAll('[data-tool]').forEach(el => el.addEventListener('click', e => openToolModal(JSON.parse(e.currentTarget.dataset.tool))));
             }
             
             function addToRecentlyViewed(tool) {
                 recentlyViewed = recentlyViewed.filter(name => name !== tool.name);
                 recentlyViewed.unshift(tool.name);
-                if (recentlyViewed.length > 4) recentlyViewed.pop();
+                if (recentlyViewed.length > 6) recentlyViewed.pop();
                 localStorage.setItem('recentlyViewedTools', JSON.stringify(recentlyViewed));
                 renderRecentlyViewed();
             }
@@ -756,9 +696,7 @@
                     { name: 'Show Favorites', action: () => categoryFiltersContainer.querySelector('[data-category="favorites"]').click() },
                     ...toolData.map(cat => ({ name: `Filter: ${cat.category}`, action: () => categoryFiltersContainer.querySelector(`[data-category="${cat.category.toLowerCase()}"]`).click() })),
                 ];
-
                 let activeItemIndex = -1;
-
                 const renderCommands = (filteredCommands) => {
                     commandPaletteList.innerHTML = filteredCommands.map((cmd, index) => `
                         <li class="command-item ${index === activeItemIndex ? 'active' : ''}" data-index="${index}">
@@ -775,14 +713,12 @@
                     commandPaletteInput.focus();
                     activeItemIndex = -1;
                 };
-
                 const closePalette = () => commandPaletteModal.classList.add('hidden');
                 
                 const executeCommand = (index) => {
                     const query = commandPaletteInput.value.toLowerCase();
                     const filtered = [...commands, ...allTools].filter(item => item.name.toLowerCase().includes(query));
                     const command = filtered[index];
-
                     if (command) {
                         if (command.action) command.action();
                         else openToolModal(command);
@@ -841,7 +777,6 @@
                         }
                     }
                 });
-
                 return { openPalette, closePalette };
             }
             
@@ -864,10 +799,8 @@
                     applyFilters();
                 }
             });
-
             searchInput.addEventListener('input', applyFilters);
             sortSelect.addEventListener('change', applyFilters);
-
             clearFiltersBtn.addEventListener('click', () => {
                 searchInput.value = ''; sortSelect.value = 'default'; currentCategory = 'all'; activeTags = [];
                 categoryFiltersContainer.querySelector('.active')?.classList.remove('active');
@@ -881,12 +814,10 @@
                 const randomTool = allTools[Math.floor(Math.random() * allTools.length)];
                 openToolModal(randomTool);
             });
-
             toolsGrid.addEventListener('click', (e) => {
                 const copyBtn = e.target.closest('.copy-btn');
                 const favBtn = e.target.closest('.favorite-btn');
                 const toolNameSpan = e.target.closest('.tool-name-span');
-
                 if (copyBtn) navigator.clipboard.writeText(copyBtn.dataset.toolName).then(() => showNotification(`Copied "${copyBtn.dataset.toolName}"!`));
                 
                 if (favBtn) {
@@ -898,7 +829,6 @@
                     localStorage.setItem('favoriteTools', JSON.stringify(favorites));
                     if (currentCategory === 'favorites') applyFilters();
                 }
-
                 if (toolNameSpan) openToolModal(JSON.parse(toolNameSpan.dataset.tool));
             });
             
@@ -911,9 +841,7 @@
                     openPalette();
                     return;
                 }
-
                 if (document.activeElement.tagName === 'INPUT' && e.key !== 'Escape') return;
-
                 if (e.key === 'Escape') {
                     closeModal(toolDetailModal);
                     closeModal(suggestToolModal);
@@ -927,7 +855,6 @@
                 if (e.key === 'r') { e.preventDefault(); randomToolBtn.click(); }
                 if (e.key === 't') { e.preventDefault(); themeToggle.click(); }
             });
-
             [suggestToolBtn, suggestToolBtnMobile, footerSuggestBtn].forEach(btn => btn.addEventListener('click', (e) => {
                 e.preventDefault();
                 openModal(suggestToolModal)
@@ -941,7 +868,6 @@
                 suggestForm.reset(); closeModal(suggestToolModal);
                 showNotification('Thank you for your suggestion!');
             });
-
             getEl('modal-share-btn').addEventListener('click', async (e) => {
                 const toolName = e.currentTarget.dataset.toolName;
                 const shareData = { title: `Check out this AI Tool: ${toolName}`, text: `I found ${toolName} on the AI Tools Directory!`, url: `${window.location.href.split('#')[0]}#${encodeURIComponent(toolName)}` };
@@ -949,30 +875,36 @@
                     if (navigator.share) await navigator.share(shareData); else throw new Error('Share API not supported');
                 } catch (err) { navigator.clipboard.writeText(shareData.url).then(() => showNotification('Share link copied to clipboard!')); }
             });
-
             window.onscroll = () => backToTopBtn.style.display = (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) ? "block" : "none";
             backToTopBtn.addEventListener('click', () => {
-                if (lenis) lenis.scrollTo(0);
-                else window.scrollTo({top: 0});
+                if (lenis) lenis.scrollTo(0, { duration: 1.5 });
+                else window.scrollTo({top: 0, behavior: 'smooth'});
             });
+            
+            const applyTheme = (isDark) => {
+                document.documentElement.classList.toggle('dark', isDark);
+                themeToggle.checked = isDark;
+                themeToggleMobile.checked = isDark;
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            }
 
             const savedTheme = localStorage.getItem('theme');
             const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
-            document.documentElement.classList.toggle('dark', isDark);
-            themeToggle.checked = isDark;
-            themeToggle.addEventListener('change', () => { 
-                document.documentElement.classList.toggle('dark', themeToggle.checked);
-                localStorage.setItem('theme', themeToggle.checked ? 'dark' : 'light');
-            });
+            applyTheme(savedTheme === 'dark' || (!savedTheme && prefersDark));
+
+            themeToggle.addEventListener('change', () => applyTheme(themeToggle.checked));
+            themeToggleMobile.addEventListener('change', () => applyTheme(themeToggleMobile.checked));
 
             exportBtn.addEventListener('click', () => {
+                if (favorites.length === 0) {
+                    showNotification("You have no favorites to export.", true);
+                    return;
+                }
                 const dataStr = JSON.stringify(favorites, null, 2); const dataBlob = new Blob([dataStr], {type: "application/json"});
                 const url = URL.createObjectURL(dataBlob); const link = document.createElement('a');
                 link.download = 'ai-tools-favorites.json'; link.href = url; link.click();
                 URL.revokeObjectURL(url); showNotification('Favorites exported!');
             });
-
             importBtn.addEventListener('click', () => importFileInput.click());
             importFileInput.addEventListener('change', (e) => {
                 const file = e.target.files[0]; if (!file) return;
@@ -983,13 +915,13 @@
                         if (Array.isArray(importedFavorites) && importedFavorites.every(item => typeof item === 'string')) {
                             favorites = [...new Set([...favorites, ...importedFavorites])];
                             localStorage.setItem('favoriteTools', JSON.stringify(favorites));
-                            applyFilters(); showNotification('Favorites imported successfully!');
+                            applyFilters(); 
+                            showNotification('Favorites imported successfully!');
                         } else { throw new Error('Invalid file format'); }
                     } catch (err) { showNotification('Error importing file. Invalid format.', true); }
                 };
                 reader.readAsText(file); e.target.value = '';
             });
-
             const initApp = () => {
                 getEl('app-loader').classList.add('hidden'); getEl('app-container').classList.remove('hidden');
                 createCategoryAndTagButtons(); 
@@ -1009,3 +941,4 @@
     </script>
 </body>
 </html>
+
